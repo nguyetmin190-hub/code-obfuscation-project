@@ -55,21 +55,22 @@ gcc -O0 -g src/clean/family02.c -o bin/test/family02
 - **Trạng thái:** Chưa xác nhận.
 - Chỉ đổi trạng thái thành `Passed` sau khi chạy các ca thử và đối chiếu được `Stdout`, `Stderr`, `Exit code` thực tế với `tests/family02.md`.
 
-## Build and Test Record
+## Build and Test Record — GitHub Codespaces
 
 ### Test environment
-- Operating system: macOS
-- OS identifier (`uname -s`): Darwin
-- Architecture: [ghi kết quả thực tế của `uname -m`]
-- Compiler: Apple Clang
-- Compiler version: [ghi phiên bản thực tế từ `clang --version`]
-- Build command: `clang -O0 -g src/clean/family02.c -o bin/test/family02`
+- Environment: GitHub Codespaces
+- Operating system: [actual output of `uname -s`]
+- Architecture: [actual output of `uname -m`]
+- Compiler: GCC
+- Compiler version: [actual output of `gcc --version`]
+- Target platform: [actual output of `gcc -dumpmachine`]
+- Build command: `gcc -O0 -g src/clean/family02.c -o bin/test/family02`
 
 ### Test results
 - Test specification: `tests/family02.md`
 - Total test cases: 7
-- Passed: [điền số ca thực tế đạt]
-- Failed: [điền số ca thực tế không đạt]
-- Test status: [7/7 passed nếu tất cả ca đều đạt; nếu không, ghi đúng kết quả]
-- Test platform: macOS with Apple Clang
-- Note: This record documents a macOS/Apple Clang test run. It is not a GCC/Linux test record.
+- Passed: [actual number]
+- Failed: [actual number]
+- Test status: [actual result]
+
+
