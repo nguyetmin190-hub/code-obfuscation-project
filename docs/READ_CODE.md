@@ -46,7 +46,7 @@
 2. Đọc `tests/run_cases.py`: xem subprocess nhận stdin/argv và so ba đầu ra.
 3. Mở `data/split.json`, `data/manifest.csv` và `data/rule_freeze.json`.
 4. Đọc `evaluation/score.py` rồi mở `evaluation/results/metrics.json`.
-5. Mở UI phần Kết quả kiểm chứng, chỉ ra hai ca test không đúng trong `docs/RESULTS.md`.
+5. Đọc bảng kết quả trong `docs/RESULTS.md`, đối chiếu hai ca dự đoán sai với `evaluation/results/all_predictions.csv` để chuẩn bị slide.
 6. Trình bày được: vì sao tách theo family, tại sao UNKNOWN tính là chưa đúng, 75% trên 8 mẫu có giới hạn gì.
 
 ## Prompt dùng để học code

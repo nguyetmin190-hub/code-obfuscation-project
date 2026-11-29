@@ -10,3 +10,5 @@ bin/test/
 node_modules/
 evidence/ui-fixtures.json
 evidence/ui-test-page.html
+
+.DS_Store

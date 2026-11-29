@@ -3,244 +3,288 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Obfuscation Lab — Phân tích phòng thủ</title>
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static',filename='style.css') }}"
-    />
+    <title>Obfuscation Lab — Phân tích tĩnh ELF</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}" />
   </head>
   <body>
-    <aside class="sidebar">
-      <a class="brand" href="/" aria-label="Obfuscation Lab"
-        ><span class="brand-icon">◈</span> OBFUSCATION<span
-          >LAB / LTTT & MÃ HOÁ</span
-        ></a
-      >
-      <p class="nav-label">KHÔNG GIAN THỰC NGHIỆM</p>
-      <nav>
-        <button class="nav active" data-view="analyze">
-          01 <span>Phân tích binary</span></button
-        ><button class="nav" data-view="compare">
-          02 <span>Đối chiếu trước – sau</span></button
-        ><button class="nav" data-view="evaluation">
-          03 <span>Kết quả kiểm chứng</span>
-        </button>
-      </nav>
-      <div class="sidebar-note">
-        <span class="status-dot"></span> PHÂN TÍCH TĨNH
-        <p>Chỉ đọc nội dung tệp.<br />Không thực thi binary tải lên.</p>
-        <small>Linux · ELF x86-64<br />Heuristics / midterm-v1</small>
+    <header class="app-header">
+      <div class="header-left">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">ELF</span>
+          <span class="brand-text">
+            <strong>Obfuscation Lab</strong>
+            <small>Phân tích tĩnh · x86-64</small>
+          </span>
+        </a>
+        <nav class="tab-nav" aria-label="Chức năng chính">
+          <button type="button" class="tab-btn active" data-view="analyze" aria-selected="true">
+            01. Phân tích binary
+          </button>
+          <button type="button" class="tab-btn" data-view="compare" aria-selected="false">
+            02. Đối chiếu
+          </button>
+        </nav>
       </div>
-    </aside>
-    <main>
-      <header>
-        <span
-          >ĐỒ ÁN 12 <span class="separator">/</span> DEFENSIVE REVERSE
-          ENGINEERING</span
-        ><span class="chip">● Benign samples only</span>
-      </header>
+      <div class="header-right">
+        <span class="env-badge">Chỉ đọc tĩnh · Không thực thi tệp</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ======= TAB 01: PHÂN TÍCH BINARY ======= -->
       <section id="analyze" class="view">
-        <div class="intro">
-          <div>
-            <div class="eyebrow">HIỂU DẤU VẾT. GIẢI THÍCH KẾT QUẢ.</div>
-            <h1>Nhìn qua lớp<br /><em>làm rối mã.</em></h1>
-            <p>
-              Đọc binary, đo đặc trưng và tìm dấu hiệu packing,<br
-                class="desktop"
-              />
-              che chuỗi hoặc làm phẳng luồng điều khiển.
-            </p>
+        <section class="panel toolbar-panel" aria-labelledby="input-heading">
+          <div class="panel-head">
+            <h1 id="input-heading" class="panel-title">Đầu vào phân tích</h1>
+            <span class="panel-meta">Định dạng ELF 64-bit x86-64 · tối đa 16 MiB</span>
           </div>
-          <svg
-            class="hero-svg"
-            viewBox="0 0 250 180"
-            aria-label="Minh họa các lớp phân tích"
-          >
-            <g fill="none" stroke="currentColor">
-              <path d="M125 12 223 64 125 116 27 64Z" />
-              <path d="m27 88 98 52 98-52M27 112l98 52 98-52" />
-              <path class="scan-line" d="m27 64 98 52 98-52" stroke-width="3" />
-            </g>
-            <circle cx="125" cy="64" r="20" fill="currentColor" opacity=".1" />
-            <text x="125" y="69" text-anchor="middle">ELF</text>
-          </svg>
-        </div>
-        <div class="workspace panel">
-          <div class="panel-title">
-            <span class="step">01</span>
-            <h2>Chọn đầu vào</h2>
-            <span class="muted">Tệp ELF · tối đa 16 MiB</span>
-          </div>
-          <div class="input-row">
-            <div class="field">
-              <label for="sample">Mẫu đã kiểm chứng của nhóm</label
-              ><select id="sample">
+
+          <div class="input-grid">
+            <div class="input-group">
+              <label class="field-label" for="sample">Mẫu có sẵn (theo Mã nhóm mẫu)</label>
+              <select id="sample">
                 <option value="">Đang tải danh sách…</option>
               </select>
+              <div id="sample-meta" class="field-note">Chọn mẫu để kiểm tra bằng detector.</div>
             </div>
-            <span class="or">hoặc</span
-            ><label class="upload" for="upload"
-              ><span>↑</span
-              ><strong id="upload-label">Tải binary của bạn</strong
-              ><small>Chỉ phân tích tĩnh</small
-              ><input type="file" id="upload" /></label
-            ><button id="analyze-button" class="primary">
-              Phân tích tệp <span>↗</span>
-            </button>
-          </div>
-          <p id="input-message" class="hint">
-            Chọn mẫu để xem kết quả thực từ detector. Tên mẫu chỉ dùng để chọn
-            tệp.
-          </p>
-        </div>
-        <div id="result" hidden>
-          <div class="result-heading">
-            <div>
-              <div class="eyebrow">KẾT QUẢ PHÂN TÍCH</div>
-              <h2 id="result-label">—</h2>
+
+            <div class="input-or" aria-hidden="true">hoặc</div>
+
+            <div class="input-group">
+              <span class="field-label">Tải tệp ELF từ máy</span>
+              <div class="file-picker">
+                <input type="file" id="upload" class="sr-only" aria-label="Chọn tệp ELF để phân tích" />
+                <label for="upload" class="btn btn-secondary" id="upload-btn">Chọn tệp…</label>
+                <span id="upload-label" class="file-name">Chưa chọn tệp</span>
+                <button type="button" id="upload-clear" class="btn-link" hidden>Bỏ tệp</button>
+              </div>
+              <div class="field-note">Tệp C cần biên dịch ra ELF x86-64 trước; server không biên dịch hay chạy tệp.</div>
             </div>
-            <div class="actions">
-              <button id="download-json" class="secondary">↓ JSON</button
-              ><button id="download-csv" class="secondary">↓ CSV</button>
-            </div>
-          </div>
-          <div
-            id="reasons"
-            class="reason-box"
-            role="status"
-            aria-live="polite"
-          ></div>
-          <div class="hash"><span>SHA-256</span><code id="hash">—</code></div>
-          <div class="metric-grid" id="metric-grid"></div>
-          <div class="chart-grid">
-            <article class="panel">
-              <div class="panel-title">
-                <span class="step">02</span>
-                <h2>Phân bố byte</h2>
-              </div>
-              <p class="chart-note">
-                Số lần xuất hiện của 256 giá trị byte trong tệp.
-              </p>
-              <svg
-                id="histogram"
-                viewBox="0 0 640 180"
-                role="img"
-                aria-label="Đồ thị phân bố byte"
-              ></svg>
-              <div class="axis-labels">
-                <span>0x00</span><span>0x7F</span><span>0xFF</span>
-              </div>
-            </article>
-            <article class="panel">
-              <div class="panel-title">
-                <span class="step">03</span>
-                <h2>Entropy theo vùng</h2>
-              </div>
-              <p class="chart-note">
-                Trục ngang: vị trí trong tệp. Trục dọc: 0–8 bit/byte.
-              </p>
-              <svg
-                id="entropy-chart"
-                viewBox="0 0 640 180"
-                role="img"
-                aria-label="Entropy theo các cửa sổ byte"
-              ></svg>
-              <div class="axis-labels">
-                <span>Đầu tệp</span><span>Cuối tệp</span>
-              </div>
-            </article>
-          </div>
-          <article class="panel feature-panel">
-            <div class="panel-title">
-              <h2>Đặc trưng và ngưỡng luật</h2>
-              <button
-                id="toggle-details"
-                class="text-button"
-                aria-expanded="false"
-              >
-                Xem chi tiết ↓
+
+            <div class="input-submit">
+              <button type="button" id="analyze-button" class="btn btn-primary">
+                Phân tích
               </button>
             </div>
-            <div id="details" hidden></div>
-          </article>
+          </div>
+
+          <div id="input-message" class="status-bar" role="status" aria-live="polite">
+            Sẵn sàng. Nhãn trong danh sách mẫu là metadata đối chiếu; nhãn dự đoán do detector tính từ nội dung tệp.
+          </div>
+        </section>
+
+        <!-- KẾT QUẢ PHÂN TÍCH -->
+        <div id="result" hidden>
+          <section class="panel result-summary">
+            <div class="summary-top">
+              <div>
+                <div class="summary-kicker">Nhãn dự đoán của detector</div>
+                <div class="summary-title-row">
+                  <h2 id="result-label" class="verdict">—</h2>
+                  <span id="label-explain" class="verdict-note"></span>
+                </div>
+              </div>
+              <div class="summary-actions">
+                <button type="button" id="download-json" class="btn btn-secondary">Tải JSON</button>
+                <button type="button" id="download-csv" class="btn btn-secondary">Tải CSV</button>
+              </div>
+            </div>
+
+            <div id="reasons" class="reason-banner" role="status" aria-live="polite"></div>
+
+            <div class="meta-strip">
+              <div class="meta-item">
+                <span class="meta-k">SHA-256</span>
+                <code id="hash" class="mono">—</code>
+              </div>
+              <div class="meta-item">
+                <span class="meta-k">Phiên bản luật</span>
+                <code id="rule-version" class="mono">—</code>
+              </div>
+            </div>
+
+            <div id="metric-grid" class="kpi-grid"></div>
+          </section>
+
+          <div class="charts-row">
+            <section class="panel chart-panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Phân bố 256 giá trị byte</h2>
+                <button type="button" class="btn-help" id="help-histogram" aria-label="Giải thích biểu đồ phân bố byte">?</button>
+              </div>
+              <p class="panel-desc">Trục ngang: giá trị byte (0x00–0xFF). Trục dọc: số lần xuất hiện trong tệp.</p>
+              <svg id="histogram" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Đồ thị phân bố 256 giá trị byte"></svg>
+              <div class="axis-labels">
+                <span>0x00 (NUL)</span>
+                <span>0x41–0x7E (ASCII)</span>
+                <span>0xFF</span>
+              </div>
+              <div id="tooltip-histogram" class="chart-readout">Di chuột lên cột để xem giá trị byte cụ thể.</div>
+            </section>
+
+            <section class="panel chart-panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Entropy theo cửa sổ</h2>
+                <button type="button" class="btn-help" id="help-entropy" aria-label="Giải thích biểu đồ entropy">?</button>
+              </div>
+              <p class="panel-desc">Trục ngang: offset trong tệp. Trục dọc: entropy (0–8 bit/byte). Ngưỡng cao &gt; 7 thường gặp ở dữ liệu nén/mã hóa.</p>
+              <svg id="entropy-chart" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Đồ thị entropy theo cửa sổ"></svg>
+              <div class="axis-labels">
+                <span>Đầu tệp</span>
+                <span>Giữa tệp</span>
+                <span>Cuối tệp</span>
+              </div>
+              <div id="tooltip-entropy" class="chart-readout">Di chuột lên điểm để xem offset, kích thước cửa sổ và entropy.</div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Đặc trưng đo được và ngưỡng luật</h2>
+              <button type="button" id="toggle-details" class="btn btn-secondary btn-sm" aria-expanded="false">
+                Xem bảng đầy đủ
+              </button>
+            </div>
+            <div id="feature-summary" class="pill-list"></div>
+            <div id="details" hidden>
+              <div id="rules-flow" class="rules-list"></div>
+              <div id="features-table-wrap" class="table-wrap"></div>
+            </div>
+          </section>
         </div>
-        <article class="panel cfg-panel">
-          <div class="panel-title">
-            <span class="step">04</span>
-            <h2>Khám phá CFG</h2>
-            <span class="muted">Từ lệnh máy của mẫu nhóm</span>
+
+        <!-- CFG -->
+        <section class="panel cfg-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Đồ thị luồng điều khiển (CFG)</h2>
+            <span class="panel-meta">Hỗ trợ mẫu có sẵn trong bộ dữ liệu</span>
           </div>
-          <div class="cfg-controls">
-            <label for="function">Hàm</label
-            ><select id="function">
-              <option>main</option></select
-            ><button id="cfg-button" class="secondary">Vẽ đồ thị</button
-            ><span id="cfg-summary" class="muted"
-              >Chọn mẫu trong bộ dữ liệu để bắt đầu.</span
-            >
+
+          <div class="cfg-toolbar-row">
+            <label class="ctrl-label" for="function">Hàm</label>
+            <select id="function" class="select-compact">
+              <option value="main">main</option>
+            </select>
+            <button type="button" id="cfg-button" class="btn btn-secondary">Vẽ CFG</button>
+            <div class="zoom-controls" aria-label="Thu phóng CFG">
+              <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-out" title="Thu nhỏ">−</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-reset" title="Mặc định">100%</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-in" title="Phóng to">+</button>
+            </div>
+            <span id="cfg-summary" class="cfg-status">Phân tích một mẫu có sẵn để nạp CFG.</span>
           </div>
-          <p class="hint">
-            Bấm một khối để xem hợp ngữ. Các cạnh nhảy gián tiếp chưa giải được
-            sẽ được ghi rõ.
-          </p>
+
           <div class="cfg-layout">
-            <div class="cfg-scroll">
-              <svg
-                id="cfg"
-                viewBox="0 0 900 450"
-                role="img"
-                aria-label="Đồ thị luồng điều khiển"
-              ></svg>
+            <div class="cfg-canvas-wrap" id="cfg-scroll-container">
+              <svg id="cfg" viewBox="0 0 900 360" role="img" aria-label="Đồ thị luồng điều khiển">
+                <text x="450" y="180" text-anchor="middle" fill="#6b7280" font-size="13">Chưa có dữ liệu CFG.</text>
+              </svg>
             </div>
-            <pre id="assembly">Chọn một khối lệnh trên đồ thị.</pre>
+            <div class="asm-pane">
+              <div class="asm-head">
+                <span>Hợp ngữ khối lệnh</span>
+                <code id="assembly-title" class="mono">—</code>
+              </div>
+              <pre id="assembly">Chọn một khối trên đồ thị để xem hợp ngữ.</pre>
+            </div>
           </div>
-        </article>
+        </section>
       </section>
+
+      <!-- ======= TAB 02: ĐỐI CHIẾU ======= -->
       <section id="compare" class="view" hidden>
-        <div class="eyebrow">CÙNG CHỨC NĂNG, KHÁC CÁCH BIỂU DIỄN</div>
-        <h1>Đối chiếu<br /><em>trước và sau.</em></h1>
-        <p class="lead">Chọn hai binary để so sánh những thay đổi đo được.</p>
-        <div class="panel">
-          <div class="compare-inputs">
-            <div class="field">
-              <label for="compare-a">Mẫu A</label
-              ><select id="compare-a"></select>
-            </div>
-            <div class="field">
-              <label for="compare-b">Mẫu B</label
-              ><select id="compare-b"></select>
-            </div>
-            <button id="compare-button" class="primary">Đối chiếu ↗</button>
+        <section class="panel">
+          <div class="panel-head">
+            <h1 class="panel-title">Đối chiếu hai binary ELF</h1>
+            <span class="panel-meta">Mỗi bên chọn độc lập: mẫu có sẵn hoặc tệp tải lên (tối đa 16 MiB)</span>
           </div>
-          <div id="comparison" aria-live="polite"></div>
-        </div>
+          <p class="panel-desc">
+            Phân tích độc lập hai đầu vào qua cùng API <code>/api/analyze</code> để so sánh nhãn dự đoán và các đặc trưng đo được.
+            Nếu dùng mã nguồn C, hãy biên dịch thành ELF x86-64 trước khi tải lên.
+          </p>
+
+          <div class="compare-grid">
+            <!-- BÊN A -->
+            <div class="compare-card" id="compare-card-a">
+              <div class="compare-card-head">
+                <span class="side-badge">Bên A</span>
+                <div class="mode-switch" role="tablist" aria-label="Nguồn dữ liệu bên A">
+                  <button type="button" class="mode-btn active" data-side="a" data-mode="sample" aria-selected="true">Mẫu có sẵn</button>
+                  <button type="button" class="mode-btn" data-side="a" data-mode="upload" aria-selected="false">Tải tệp ELF</button>
+                </div>
+              </div>
+
+              <div id="compare-a-sample-box" class="side-body">
+                <label class="field-label" for="compare-a">Chọn mẫu A</label>
+                <select id="compare-a"></select>
+              </div>
+
+              <div id="compare-a-upload-box" class="side-body" hidden>
+                <span class="field-label">Tệp ELF bên A</span>
+                <div class="file-picker">
+                  <input type="file" id="compare-file-a" class="sr-only" aria-label="Chọn tệp ELF cho bên A" />
+                  <label for="compare-file-a" id="compare-file-btn-a" class="btn btn-secondary">Chọn tệp…</label>
+                  <span id="compare-file-name-a" class="file-name">Chưa chọn tệp</span>
+                </div>
+              </div>
+
+              <div id="compare-status-a" class="side-status" aria-live="polite">Sẵn sàng</div>
+            </div>
+
+            <!-- BÊN B -->
+            <div class="compare-card" id="compare-card-b">
+              <div class="compare-card-head">
+                <span class="side-badge">Bên B</span>
+                <div class="mode-switch" role="tablist" aria-label="Nguồn dữ liệu bên B">
+                  <button type="button" class="mode-btn active" data-side="b" data-mode="sample" aria-selected="true">Mẫu có sẵn</button>
+                  <button type="button" class="mode-btn" data-side="b" data-mode="upload" aria-selected="false">Tải tệp ELF</button>
+                </div>
+              </div>
+
+              <div id="compare-b-sample-box" class="side-body">
+                <label class="field-label" for="compare-b">Chọn mẫu B</label>
+                <select id="compare-b"></select>
+              </div>
+
+              <div id="compare-b-upload-box" class="side-body" hidden>
+                <span class="field-label">Tệp ELF bên B</span>
+                <div class="file-picker">
+                  <input type="file" id="compare-file-b" class="sr-only" aria-label="Chọn tệp ELF cho bên B" />
+                  <label for="compare-file-b" id="compare-file-btn-b" class="btn btn-secondary">Chọn tệp…</label>
+                  <span id="compare-file-name-b" class="file-name">Chưa chọn tệp</span>
+                </div>
+              </div>
+
+              <div id="compare-status-b" class="side-status" aria-live="polite">Sẵn sàng</div>
+            </div>
+          </div>
+
+          <div class="compare-actions">
+            <button type="button" id="compare-button" class="btn btn-primary">Đối chiếu A và B</button>
+            <span id="compare-message" class="status-inline" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section id="comparison" class="panel" hidden aria-live="polite"></section>
       </section>
-      <section id="evaluation" class="view" hidden>
-        <div class="eyebrow">KIỂM CHỨNG TRÊN BỘ MẪU NHỎ</div>
-        <h1>Số liệu thật.<br /><em>Giới hạn rõ.</em></h1>
-        <p class="lead">
-          Development: family01, 03, 04. Test: family02, 05.<br />Mọi biến thể
-          của một family được giữ trong cùng tập.
-        </p>
-        <div class="evaluation-banner">
-          Đây là prototype trên chương trình lành tính do nhóm tạo. Kết quả
-          không đại diện cho khả năng phát hiện mã độc thực tế.
-        </div>
-        <div id="evaluation-content"></div>
-        <div class="actions">
-          <a class="secondary" href="/api/export?kind=metrics">↓ Metrics JSON</a
-          ><a class="secondary" href="/api/export?kind=predictions"
-            >↓ Dự đoán CSV</a
-          ><a class="secondary" href="/api/export?kind=manifest"
-            >↓ Manifest CSV</a
-          >
-        </div>
-      </section>
-      <footer>
-        OBFUSCATION LAB
-        <span>Phân tích có bằng chứng · Không suy luận nhãn từ tên tệp</span>
-      </footer>
     </main>
+
+    <footer class="app-footer">
+      <span>Obfuscation Lab · Đồ án 12</span>
+      <span>Phân tích tĩnh dựa trên đặc trưng đo được · Không suy luận nhãn từ tên tệp</span>
+    </footer>
+
+    <!-- Modal giải thích biểu đồ -->
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h3 id="modal-title"></h3>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Đóng">×</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
     <script src="{{ url_for('static',filename='app.js') }}" defer></script>
   </body>
 </html>

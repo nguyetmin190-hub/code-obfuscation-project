@@ -11,7 +11,10 @@ const w = dom.window;
 w.scrollTo = () => {};
 w.fetch = async (url, opt = {}) => {
   let body;
-  if (url === "/api/analyze") body = f.analyses[JSON.parse(opt.body).sample_id];
+  if (url === "/api/analyze") {
+    const id = typeof opt.body === "string" ? JSON.parse(opt.body).sample_id : opt.body.get("file").name;
+    body = f.analyses[id];
+  }
   else if (url.startsWith("/api/cfg?")) {
     const u = new URL(url, "https://lab.test");
     body =
@@ -45,13 +48,30 @@ const flush = async () => {
   d.querySelector("#compare-button").click();
   await flush();
   assert(d.querySelector("#comparison").textContent.includes("Strings"));
-  d.querySelector('[data-view="evaluation"]').click();
+  assert.equal(d.querySelectorAll(".tab-btn").length, 2);
+  assert.equal(d.querySelector('[data-view="evaluation"]'), null);
+  for (const [side, id] of [["a", "family04-clean"], ["b", "family04-flat"]]) {
+    d.querySelector(`[data-side="${side}"][data-mode="upload"]`).click();
+    const input = d.querySelector(`#compare-file-${side}`);
+    Object.defineProperty(input, "files", { configurable: true, value: [new w.File(["test bytes"], id)] });
+    input.dispatchEvent(new w.Event("change"));
+    assert(d.querySelector(`#compare-file-btn-${side}`).textContent.includes("Thay tệp"));
+  }
+  d.querySelector("#compare-button").click();
   await flush();
-  assert(d.querySelector("#evaluation-content").textContent.includes("75%"));
-  assert.equal(d.querySelectorAll("#evaluation-content .matrix").length, 2);
-  console.log(
-    "PASS: select, analyze Clean/Flat, histogram, CFG, details, comparison, evaluation DOM flows",
-  );
+  assert(d.querySelector("#comparison").textContent.includes("Flat"));
+  // Replacing one upload must update that side's result through multipart again.
+  const inputB = d.querySelector("#compare-file-b");
+  Object.defineProperty(inputB, "files", { configurable: true, value: [new w.File(["replacement"], "family04-strings")] });
+  inputB.dispatchEvent(new w.Event("change"));
+  d.querySelector("#compare-button").click();
+  await flush();
+  assert(d.querySelector("#comparison").textContent.includes("Strings"));
+  Object.defineProperty(inputB, "files", { configurable: true, value: [] });
+  d.querySelector("#compare-button").click();
+  await flush();
+  assert(d.querySelector("#compare-status-b").textContent.includes("chưa chọn"));
+  console.log("PASS: analyze, histogram, CFG, details, sample comparison, two uploads, replacement, missing-file validation, two tabs");
   dom.window.close();
 })().catch((e) => {
   console.error(e);
