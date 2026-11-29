@@ -1,7 +1,9 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <ctype.h>
+#include <string.h>
 
 long long gcd(long long a, long long b) {
     while (b != 0) {
@@ -16,6 +18,7 @@ int main(void) {
     char line[256];
     char *end;
     long long a, b;
+    int ch;
 
     printf("Enter two non-negative integers:\n");
 
@@ -24,11 +27,31 @@ int main(void) {
         return 1;
     }
 
+    if (strchr(line, '\n') == NULL) {
+        ch = getchar();
+
+        if (ch != '\n' && ch != EOF) {
+            while (ch != '\n' && ch != EOF) {
+                ch = getchar();
+            }
+
+            fprintf(stderr, "Error: input line is too long.\n");
+            return 1;
+        }
+    }
+
+    line[strcspn(line, "\n")] = '\0';
+
     errno = 0;
     a = strtoll(line, &end, 10);
 
     if (end == line || errno == ERANGE) {
         fprintf(stderr, "Error: invalid first integer.\n");
+        return 1;
+    }
+
+    if (!isspace((unsigned char)*end)) {
+        fprintf(stderr, "Error: two integers must be separated by whitespace.\n");
         return 1;
     }
 
@@ -41,11 +64,13 @@ int main(void) {
         return 1;
     }
 
-    errno = 0;
-    b = strtoll(end, &end, 10);
+    char *second_start = end;
 
-    if (errno == ERANGE) {
-        fprintf(stderr, "Error: second integer is out of range.\n");
+    errno = 0;
+    b = strtoll(second_start, &end, 10);
+
+    if (end == second_start || errno == ERANGE) {
+        fprintf(stderr, "Error: invalid second integer.\n");
         return 1;
     }
 
