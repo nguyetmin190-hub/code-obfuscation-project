@@ -10,111 +10,112 @@
   ],
   "blocks": [
     {
-      "id": "0x11b4",
-      "address": "0x11b4",
+      "id": "0x1208",
+      "address": "0x1208",
       "instructions": [
+        "endbr64",
         "push rbp",
         "mov rbp, rsp",
         "mov qword ptr [rbp - 0x18], rdi",
-        "mov dword ptr [rbp - 4], 0",
-        "jmp 0x1288"
+        "mov dword ptr [rbp - 0x10], 0",
+        "jmp 0x12e0"
       ]
     },
     {
-      "id": "0x11c8",
-      "address": "0x11c8",
+      "id": "0x1220",
+      "address": "0x1220",
       "instructions": [
-        "mov eax, dword ptr [rbp - 4]",
+        "mov eax, dword ptr [rbp - 0x10]",
         "add eax, 1",
-        "mov dword ptr [rbp - 8], eax",
-        "jmp 0x127a"
+        "mov dword ptr [rbp - 0xc], eax",
+        "jmp 0x12d2"
       ]
     },
     {
-      "id": "0x11d6",
-      "address": "0x11d6",
+      "id": "0x122e",
+      "address": "0x122e",
       "instructions": [
-        "mov eax, dword ptr [rbp - 4]",
+        "mov eax, dword ptr [rbp - 0x10]",
         "cdqe",
         "lea rdx, [rax*8]",
         "mov rax, qword ptr [rbp - 0x18]",
         "add rax, rdx",
         "movsd xmm0, qword ptr [rax]",
-        "mov eax, dword ptr [rbp - 8]",
+        "mov eax, dword ptr [rbp - 0xc]",
         "cdqe",
         "lea rdx, [rax*8]",
         "mov rax, qword ptr [rbp - 0x18]",
         "add rax, rdx",
         "movsd xmm1, qword ptr [rax]",
         "comisd xmm0, xmm1",
-        "jbe 0x1276"
+        "jbe 0x12ce"
       ]
     },
     {
-      "id": "0x120c",
-      "address": "0x120c",
+      "id": "0x1264",
+      "address": "0x1264",
       "instructions": [
-        "mov eax, dword ptr [rbp - 4]",
+        "mov eax, dword ptr [rbp - 0x10]",
         "cdqe",
         "lea rdx, [rax*8]",
         "mov rax, qword ptr [rbp - 0x18]",
         "add rax, rdx",
         "movsd xmm0, qword ptr [rax]",
-        "movsd qword ptr [rbp - 0x10], xmm0",
-        "mov eax, dword ptr [rbp - 8]",
+        "movsd qword ptr [rbp - 8], xmm0",
+        "mov eax, dword ptr [rbp - 0xc]",
         "cdqe",
         "lea rdx, [rax*8]",
         "mov rax, qword ptr [rbp - 0x18]",
         "add rdx, rax",
-        "mov eax, dword ptr [rbp - 4]",
+        "mov eax, dword ptr [rbp - 0x10]",
         "cdqe",
         "lea rcx, [rax*8]",
         "mov rax, qword ptr [rbp - 0x18]",
         "add rax, rcx",
         "movsd xmm0, qword ptr [rdx]",
         "movsd qword ptr [rax], xmm0",
-        "mov eax, dword ptr [rbp - 8]",
+        "mov eax, dword ptr [rbp - 0xc]",
         "cdqe",
         "lea rdx, [rax*8]",
         "mov rax, qword ptr [rbp - 0x18]",
         "add rax, rdx",
-        "movsd xmm0, qword ptr [rbp - 0x10]",
+        "movsd xmm0, qword ptr [rbp - 8]",
         "movsd qword ptr [rax], xmm0"
       ]
     },
     {
-      "id": "0x1276",
-      "address": "0x1276",
+      "id": "0x12ce",
+      "address": "0x12ce",
       "instructions": [
-        "add dword ptr [rbp - 8], 1"
+        "add dword ptr [rbp - 0xc], 1"
       ]
     },
     {
-      "id": "0x127a",
-      "address": "0x127a",
+      "id": "0x12d2",
+      "address": "0x12d2",
       "instructions": [
-        "cmp dword ptr [rbp - 8], 2",
-        "jle 0x11d6"
+        "cmp dword ptr [rbp - 0xc], 2",
+        "jle 0x122e"
       ]
     },
     {
-      "id": "0x1284",
-      "address": "0x1284",
+      "id": "0x12dc",
+      "address": "0x12dc",
       "instructions": [
-        "add dword ptr [rbp - 4], 1"
+        "add dword ptr [rbp - 0x10], 1"
       ]
     },
     {
-      "id": "0x1288",
-      "address": "0x1288",
+      "id": "0x12e0",
+      "address": "0x12e0",
       "instructions": [
-        "cmp dword ptr [rbp - 4], 1",
-        "jle 0x11c8"
+        "cmp dword ptr [rbp - 0x10], 1",
+        "jle 0x1220"
       ]
     },
     {
-      "id": "0x1292",
-      "address": "0x1292",
+      "id": "0x12ea",
+      "address": "0x12ea",
       "instructions": [
         "nop",
         "nop",
@@ -125,63 +126,63 @@
   ],
   "edges": [
     {
-      "from": "0x11b4",
-      "to": "0x1288",
+      "from": "0x1208",
+      "to": "0x12e0",
       "kind": "jump"
     },
     {
-      "from": "0x11c8",
-      "to": "0x127a",
+      "from": "0x1220",
+      "to": "0x12d2",
       "kind": "jump"
     },
     {
-      "from": "0x11d6",
-      "to": "0x1276",
+      "from": "0x122e",
+      "to": "0x12ce",
       "kind": "jump"
     },
     {
-      "from": "0x11d6",
-      "to": "0x120c",
+      "from": "0x122e",
+      "to": "0x1264",
       "kind": "fallthrough"
     },
     {
-      "from": "0x120c",
-      "to": "0x1276",
+      "from": "0x1264",
+      "to": "0x12ce",
       "kind": "fallthrough"
     },
     {
-      "from": "0x1276",
-      "to": "0x127a",
+      "from": "0x12ce",
+      "to": "0x12d2",
       "kind": "fallthrough"
     },
     {
-      "from": "0x127a",
-      "to": "0x11d6",
+      "from": "0x12d2",
+      "to": "0x122e",
       "kind": "jump"
     },
     {
-      "from": "0x127a",
-      "to": "0x1284",
+      "from": "0x12d2",
+      "to": "0x12dc",
       "kind": "fallthrough"
     },
     {
-      "from": "0x1284",
-      "to": "0x1288",
+      "from": "0x12dc",
+      "to": "0x12e0",
       "kind": "fallthrough"
     },
     {
-      "from": "0x1288",
-      "to": "0x11c8",
+      "from": "0x12e0",
+      "to": "0x1220",
       "kind": "jump"
     },
     {
-      "from": "0x1288",
-      "to": "0x1292",
+      "from": "0x12e0",
+      "to": "0x12ea",
       "kind": "fallthrough"
     }
   ],
   "unresolved_indirect_edges": 0,
-  "decoded_bytes": 226,
-  "function_bytes": 226,
+  "decoded_bytes": 230,
+  "function_bytes": 230,
   "method": "Linear disassembly, direct branch targets and fall-through; calls not expanded."
 }

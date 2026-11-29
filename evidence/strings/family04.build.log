@@ -1,0 +1,7 @@
+/workspaces/obfuscation-integration/src/strings/family04.c: In function ‘main’:
+/workspaces/obfuscation-integration/src/strings/family04.c:102:9: warning: format not a string literal and no format arguments [-Wformat-security]
+  102 |         fprintf(stderr, lab_string(8));
+      |         ^~~~~~~
+/workspaces/obfuscation-integration/src/strings/family04.c:107:9: warning: format not a string literal and no format arguments [-Wformat-security]
+  107 |         fprintf(stderr, lab_string(9));
+      |         ^~~~~~~

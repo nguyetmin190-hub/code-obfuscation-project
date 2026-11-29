@@ -1,10 +1,10 @@
 {
   "family": "family05",
   "unpack_exit_code": 0,
-  "stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\n        File size         Ratio      Format      Name\n   --------------------   ------   -----------   -----------\n     20016 <-     10080   50.36%   linux/amd64   family05\n\nUnpacked 1 file.\n",
+  "stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\n        File size         Ratio      Format      Name\n   --------------------   ------   -----------   -----------\n     20008 <-     10408   52.02%   linux/amd64   family05\n\nUnpacked 1 file.\n",
   "stderr": "",
-  "clean_sha256": "b5931a096c85930317680b9ab363f893395eaa16928e7606f5507c1fc1d3d15d",
-  "unpacked_sha256": "b5931a096c85930317680b9ab363f893395eaa16928e7606f5507c1fc1d3d15d",
+  "clean_sha256": "4c93762559259d32010bf4ab500fc6283ca1bb9a1ba31b398f694e5550847638",
+  "unpacked_sha256": "4c93762559259d32010bf4ab500fc6283ca1bb9a1ba31b398f694e5550847638",
   "byte_identical_to_clean": true,
   "passed": 16,
   "total": 16,

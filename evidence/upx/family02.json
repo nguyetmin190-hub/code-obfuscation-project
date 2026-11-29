@@ -177,12 +177,12 @@
       "pass": true,
       "actual": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       },
       "expected": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       }
     },
@@ -191,12 +191,12 @@
       "pass": true,
       "actual": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       },
       "expected": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       }
     }

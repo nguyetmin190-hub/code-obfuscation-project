@@ -57,7 +57,7 @@ printf '6\n' | ./bin/test/family05
 - **Số ca:** 16.
 - **Kết quả đã chạy:** 16/16 ca đạt trên từng biến thể Clean, Strings, Flat và UPX.
 - **Hệ điều hành:** Linux x86_64.
-- **Trình biên dịch:** GCC 14.2.0.
+- **Trình biên dịch:** GCC 13.3.0.
 - **Bằng chứng:** `evidence/clean/family05.json` và log cùng tên trong các thư mục biến thể.
 - **Cấu hình build:** `evidence/build.json`.
 

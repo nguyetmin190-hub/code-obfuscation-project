@@ -1,0 +1,22 @@
+/workspaces/obfuscation-integration/src/strings/family05.c: In function ‘main’:
+/workspaces/obfuscation-integration/src/strings/family05.c:53:5: warning: format not a string literal and no format arguments [-Wformat-security]
+   53 |     printf(lab_string(0));
+      |     ^~~~~~
+/workspaces/obfuscation-integration/src/strings/family05.c:57:9: warning: format not a string literal and no format arguments [-Wformat-security]
+   57 |         fprintf(stderr, lab_string(2));
+      |         ^~~~~~~
+/workspaces/obfuscation-integration/src/strings/family05.c:63:9: warning: format not a string literal and no format arguments [-Wformat-security]
+   63 |         fprintf(stderr, lab_string(3));
+      |         ^~~~~~~
+/workspaces/obfuscation-integration/src/strings/family05.c:72:9: warning: format not a string literal and no format arguments [-Wformat-security]
+   72 |         fprintf(stderr, lab_string(4));
+      |         ^~~~~~~
+/workspaces/obfuscation-integration/src/strings/family05.c:77:9: warning: format not a string literal and no format arguments [-Wformat-security]
+   77 |         fprintf(stderr, lab_string(5));
+      |         ^~~~~~~
+/workspaces/obfuscation-integration/src/strings/family05.c:86:9: warning: format not a string literal and no format arguments [-Wformat-security]
+   86 |         fprintf(stderr, lab_string(6));
+      |         ^~~~~~~
+/workspaces/obfuscation-integration/src/strings/family05.c:128:5: warning: format not a string literal and no format arguments [-Wformat-security]
+  128 |     printf(lab_string(14));
+      |     ^~~~~~

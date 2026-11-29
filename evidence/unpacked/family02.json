@@ -1,10 +1,10 @@
 {
   "family": "family02",
   "unpack_exit_code": 0,
-  "stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\n        File size         Ratio      Format      Name\n   --------------------   ------   -----------   -----------\n     19464 <-      8856   45.50%   linux/amd64   family02\n\nUnpacked 1 file.\n",
+  "stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\n        File size         Ratio      Format      Name\n   --------------------   ------   -----------   -----------\n     19584 <-      9120   46.57%   linux/amd64   family02\n\nUnpacked 1 file.\n",
   "stderr": "",
-  "clean_sha256": "309b84e3e95fd44bc8d36358b87cca3453924ef3b9faa8bc4259a6e2b2809386",
-  "unpacked_sha256": "309b84e3e95fd44bc8d36358b87cca3453924ef3b9faa8bc4259a6e2b2809386",
+  "clean_sha256": "fc030ce52359d7f42eda27cbdf8b2d4d79b3144d806ca4241e93ba63933797d7",
+  "unpacked_sha256": "fc030ce52359d7f42eda27cbdf8b2d4d79b3144d806ca4241e93ba63933797d7",
   "byte_identical_to_clean": true,
   "passed": 14,
   "total": 14,
@@ -182,12 +182,12 @@
       "pass": true,
       "actual": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/unpacked/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/unpacked/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       },
       "expected": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/unpacked/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/unpacked/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       }
     },
@@ -196,12 +196,12 @@
       "pass": true,
       "actual": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/unpacked/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/unpacked/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       },
       "expected": {
         "stdout": "",
-        "stderr": "Usage: /workspace/code-obfuscation-project/bin/unpacked/family02 <integer1> [integer2 ...]\n",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/unpacked/family02 <integer1> [integer2 ...]\n",
         "exit_code": 2
       }
     }
