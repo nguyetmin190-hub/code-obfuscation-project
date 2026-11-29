@@ -1,39 +1,67 @@
 """Generate reproducible benign teaching variants; not a general C obfuscator."""
+
 from pathlib import Path
 import re
-ROOT=Path(__file__).resolve().parents[1]
-KEY=0xA7
 
-def closing_brace(text,start):
-    depth=0; quote=None; escape=False; line=False; block=False; i=start
-    while i<len(text):
-        c=text[i]; n=text[i:i+2]
+ROOT = Path(__file__).resolve().parents[1]
+KEY = 0xA7
+
+
+def closing_brace(text, start):
+    depth = 0
+    quote = None
+    escape = False
+    line = False
+    block = False
+    i = start
+    while i < len(text):
+        c = text[i]
+        n = text[i : i + 2]
         if line:
-            if c=='\n':line=False
+            if c == "\n":
+                line = False
         elif block:
-            if n=='*/':block=False;i+=1
+            if n == "*/":
+                block = False
+                i += 1
         elif quote:
-            if escape:escape=False
-            elif c=='\\':escape=True
-            elif c==quote:quote=None
-        elif n=='//':line=True;i+=1
-        elif n=='/*':block=True;i+=1
-        elif c in '\"\'':quote=c
-        elif c=='{':depth+=1
-        elif c=='}':
-            depth-=1
-            if depth==0:return i
-        i+=1
-    raise ValueError('Unbalanced braces')
+            if escape:
+                escape = False
+            elif c == "\\":
+                escape = True
+            elif c == quote:
+                quote = None
+        elif n == "//":
+            line = True
+            i += 1
+        elif n == "/*":
+            block = True
+            i += 1
+        elif c in "\"'":
+            quote = c
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    raise ValueError("Unbalanced braces")
 
-def replace_body(text,name,body):
-    match=re.search(r'\b'+name+r'\s*\([^;{}]*\)\s*\{',text)
-    if not match:raise ValueError(name)
-    start=text.index('{',match.start());end=closing_brace(text,start)
-    return text[:start+1]+'\n'+body.strip()+'\n'+text[end:]
 
-FLAT={
-'01':('is_prime', '''    long long divisor = 3;
+def replace_body(text, name, body):
+    match = re.search(r"\b" + name + r"\s*\([^;{}]*\)\s*\{", text)
+    if not match:
+        raise ValueError(name)
+    start = text.index("{", match.start())
+    end = closing_brace(text, start)
+    return text[: start + 1] + "\n" + body.strip() + "\n" + text[end:]
+
+
+FLAT = {
+    "01": (
+        "is_prime",
+        """    long long divisor = 3;
     volatile unsigned state = 10;
     while (1) {
         switch (state) {
@@ -47,8 +75,11 @@ FLAT={
         case 90: return 0;
         default: return 0;
         }
-    }'''),
-'02':('parse_integer', '''    char *end = NULL;
+    }""",
+    ),
+    "02": (
+        "parse_integer",
+        """    char *end = NULL;
     long value = 0;
     volatile unsigned state = 10;
     while (1) {
@@ -61,8 +92,11 @@ FLAT={
         case 90: return 0;
         default: return 0;
         }
-    }'''),
-'03':('gcd', '''    long long remainder = 0;
+    }""",
+    ),
+    "03": (
+        "gcd",
+        """    long long remainder = 0;
     volatile unsigned state = 10;
     while (1) {
         switch (state) {
@@ -73,8 +107,11 @@ FLAT={
         case 60: return a;
         default: return a;
         }
-    }'''),
-'04':('sort_sides', '''    int i = 0, j = 0;
+    }""",
+    ),
+    "04": (
+        "sort_sides",
+        """    int i = 0, j = 0;
     double temp = 0.0;
     volatile unsigned state = 10;
     while (1) {
@@ -89,12 +126,18 @@ FLAT={
         case 90: return;
         default: return;
         }
-    }''')}
+    }""",
+    ),
+}
 
-def flat_source(text,family):
-    if family in FLAT:return replace_body(text,*FLAT[family])
-    start=text.index('    while (current != 1) {');brace=text.index('{',start);end=closing_brace(text,brace)
-    body='''    volatile unsigned state = 10;
+
+def flat_source(text, family):
+    if family in FLAT:
+        return replace_body(text, *FLAT[family])
+    start = text.index("    while (current != 1) {")
+    brace = text.index("{", start)
+    end = closing_brace(text, brace)
+    body = """    volatile unsigned state = 10;
     while (state != 90) {
         switch (state) {
         case 10: state = current == 1 ? 90 : 20; break;
@@ -118,32 +161,49 @@ def flat_source(text,family):
         case 60: steps++; state = 10; break;
         default: return 3;
         }
-    }'''
-    return text[:start]+body+text[end+1:]
+    }"""
+    return text[:start] + body + text[end + 1 :]
+
 
 # Tokenization skips comments, char literals and preprocessor include paths.
-TOKENS=re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|\'(?:\\.|[^\'\\])*\'|"(?:\\.|[^"\\])*"')
+TOKENS = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|\'(?:\\.|[^\'\\])*\'|"(?:\\.|[^"\\])*"')
+
+
 def strings_source(text):
-    literals=[]
+    literals = []
+
     def replace(m):
-        token=m.group()
-        if not token.startswith('"'):return token
+        token = m.group()
+        if not token.startswith('"'):
+            return token
         # Our five sources contain ASCII narrow literals only, no concatenated or wide strings.
-        value=bytes(token[1:-1],'ascii').decode('unicode_escape').encode('latin1')+b'\0'
-        idx=len(literals);literals.append(value)
-        return f'lab_string({idx})'
+        value = (
+            bytes(token[1:-1], "ascii").decode("unicode_escape").encode("latin1")
+            + b"\0"
+        )
+        idx = len(literals)
+        literals.append(value)
+        return f"lab_string({idx})"
+
     # Preserve all preprocessor directives verbatim.
-    parts=[]
+    parts = []
     for line in text.splitlines(keepends=True):
-        parts.append(line if line.lstrip().startswith('#') else line)
+        parts.append(line if line.lstrip().startswith("#") else line)
     # Whole-file scanner preserves multi-line comments.
-    transformed=TOKENS.sub(replace,''.join(parts))
-    arrays=[]
-    for i,v in enumerate(literals):arrays.append('static const unsigned char encoded_%d[] = {%s};'%(i,','.join(str(b^KEY) for b in v)))
-    sizes=','.join(str(len(v)) for v in literals)
-    pointers=','.join('encoded_%d'%i for i in range(len(literals)))
-    maximum=max(map(len,literals));count=len(literals)
-    helper='\n'.join(arrays)+f'''
+    transformed = TOKENS.sub(replace, "".join(parts))
+    arrays = []
+    for i, v in enumerate(literals):
+        arrays.append(
+            "static const unsigned char encoded_%d[] = {%s};"
+            % (i, ",".join(str(b ^ KEY) for b in v))
+        )
+    sizes = ",".join(str(len(v)) for v in literals)
+    pointers = ",".join("encoded_%d" % i for i in range(len(literals)))
+    maximum = max(map(len, literals))
+    count = len(literals)
+    helper = (
+        "\n".join(arrays)
+        + f"""
 static const unsigned char *encoded_table[] = {{{pointers}}};
 static const unsigned long encoded_sizes[] = {{{sizes}}};
 static char decoded_table[{count}][{maximum}];
@@ -157,14 +217,27 @@ static const char *lab_string(unsigned index) {{
     }}
     return decoded_table[index];
 }}
-'''
+"""
+    )
     # Insert helper after include directives, before functions.
-    lines=transformed.splitlines(keepends=True);last=max(i for i,l in enumerate(lines) if l.startswith('#include'))
-    return ''.join(lines[:last+1])+'\n'+helper+'\n'+''.join(lines[last+1:])
+    lines = transformed.splitlines(keepends=True)
+    last = max(i for i, l in enumerate(lines) if l.startswith("#include"))
+    return (
+        "".join(lines[: last + 1]) + "\n" + helper + "\n" + "".join(lines[last + 1 :])
+    )
+
 
 def main():
-    for family in ['01','02','03','04','05']:
-        source=(ROOT/f'src/clean/family{family}.c').read_text()
-        for variant,output in [('strings',strings_source(source)),('flat',flat_source(source,family))]:
-            p=ROOT/f'src/{variant}/family{family}.c';p.parent.mkdir(exist_ok=True);p.write_text(output)
-if __name__=='__main__':main()
+    for family in ["01", "02", "03", "04", "05"]:
+        source = (ROOT / f"src/clean/family{family}.c").read_text()
+        for variant, output in [
+            ("strings", strings_source(source)),
+            ("flat", flat_source(source, family)),
+        ]:
+            p = ROOT / f"src/{variant}/family{family}.c"
+            p.parent.mkdir(exist_ok=True)
+            p.write_text(output)
+
+
+if __name__ == "__main__":
+    main()

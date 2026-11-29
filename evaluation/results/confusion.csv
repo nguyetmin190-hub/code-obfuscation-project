@@ -1,0 +1,9 @@
+split,actual,Clean,UPX,Strings,Flat,UNKNOWN,UNANALYZED
+development,Clean,3,0,0,0,0,0
+development,UPX,0,3,0,0,0,0
+development,Strings,0,0,3,0,0,0
+development,Flat,0,0,0,3,0,0
+test,Clean,1,0,0,1,0,0
+test,UPX,0,2,0,0,0,0
+test,Strings,0,0,1,0,1,0
+test,Flat,0,0,0,2,0,0
