@@ -1,0 +1,15 @@
+{
+  "rule_version": "midterm-v1",
+  "upx_min_segment_entropy": 5.5,
+  "strings_min_high_byte_ratio": 0.3,
+  "strings_min_xor_count": 1,
+  "flat_min_indirect_jumps": 3,
+  "min_decoded_ratio": 0.7,
+  "calibration_split": "development",
+  "development_families": [
+    "family01",
+    "family03",
+    "family04"
+  ],
+  "flat_min_compare_values": 5
+}

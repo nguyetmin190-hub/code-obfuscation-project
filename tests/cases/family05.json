@@ -1,0 +1,130 @@
+[
+  {
+    "stdin": "6\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): Bat dau day Collatz tu n = 6\nKET QUA: Day Collatz tu n = 6 da ve 1 sau 8 buoc.\nCHUONG TRINH KET THUC THANH CONG.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case01"
+  },
+  {
+    "stdin": "1\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): Bat dau day Collatz tu n = 1\nKET QUA: Day Collatz tu n = 1 da ve 1 sau 0 buoc.\nCHUONG TRINH KET THUC THANH CONG.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case02"
+  },
+  {
+    "stdin": "  +6  \n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): Bat dau day Collatz tu n = 6\nKET QUA: Day Collatz tu n = 6 da ve 1 sau 8 buoc.\nCHUONG TRINH KET THUC THANH CONG.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case03"
+  },
+  {
+    "stdin": "6",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): Bat dau day Collatz tu n = 6\nKET QUA: Day Collatz tu n = 6 da ve 1 sau 8 buoc.\nCHUONG TRINH KET THUC THANH CONG.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case04"
+  },
+  {
+    "stdin": "1000000000\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): Bat dau day Collatz tu n = 1000000000\nKET QUA: Day Collatz tu n = 1000000000 da ve 1 sau 100 buoc.\nCHUONG TRINH KET THUC THANH CONG.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case05"
+  },
+  {
+    "stdin": "-5\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: n phai la so nguyen duong (n > 0). Gia tri nhan duoc: -5\n",
+    "exit_code": 1,
+    "id": "case06"
+  },
+  {
+    "stdin": "0\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: n phai la so nguyen duong (n > 0). Gia tri nhan duoc: 0\n",
+    "exit_code": 1,
+    "id": "case07"
+  },
+  {
+    "stdin": "1000000001\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: n vuot qua gioi han cho phep (toi da 1000000000).\n",
+    "exit_code": 1,
+    "id": "case08"
+  },
+  {
+    "stdin": "99999999999999999999\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: So nhap vao nam ngoai pham vi so nguyen 64 bit.\n",
+    "exit_code": 1,
+    "id": "case09"
+  },
+  {
+    "stdin": "6                                                                                                                                                                                                                                                              abc\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: Dong nhap qua dai.\n",
+    "exit_code": 1,
+    "id": "case10"
+  },
+  {
+    "stdin": "abc\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n",
+    "exit_code": 1,
+    "id": "case11"
+  },
+  {
+    "stdin": "1.5\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n",
+    "exit_code": 1,
+    "id": "case12"
+  },
+  {
+    "stdin": "6abc\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n",
+    "exit_code": 1,
+    "id": "case13"
+  },
+  {
+    "stdin": "",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n",
+    "exit_code": 1,
+    "id": "case14"
+  },
+  {
+    "stdin": " \n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n",
+    "exit_code": 1,
+    "id": "case15"
+  },
+  {
+    "stdin": "6 7\n",
+    "argv": [],
+    "stdout": "=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): ",
+    "stderr": "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n",
+    "exit_code": 1,
+    "id": "case16"
+  }
+]

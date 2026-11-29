@@ -1,0 +1,210 @@
+[
+  {
+    "stdin": "0\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai so nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case01"
+  },
+  {
+    "stdin": "1\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai so nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case02"
+  },
+  {
+    "stdin": "2\n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case03"
+  },
+  {
+    "stdin": "3\n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case04"
+  },
+  {
+    "stdin": "4\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai so nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case05"
+  },
+  {
+    "stdin": "9\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai so nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case06"
+  },
+  {
+    "stdin": "25\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai so nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case07"
+  },
+  {
+    "stdin": "49\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai so nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case08"
+  },
+  {
+    "stdin": "97\n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case09"
+  },
+  {
+    "stdin": "9973\n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case10"
+  },
+  {
+    "stdin": "999999937\n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case11"
+  },
+  {
+    "stdin": "1000000000\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai so nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case12"
+  },
+  {
+    "stdin": "  17  \n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case13"
+  },
+  {
+    "stdin": "+17\n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case14"
+  },
+  {
+    "stdin": "17",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case15"
+  },
+  {
+    "stdin": "00017\n",
+    "argv": [],
+    "stdout": "Ket qua: So nguyen to\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case16"
+  },
+  {
+    "stdin": "-1\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case17"
+  },
+  {
+    "stdin": "1000000001\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case18"
+  },
+  {
+    "stdin": "abc\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case19"
+  },
+  {
+    "stdin": "1.5\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case20"
+  },
+  {
+    "stdin": "17abc\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case21"
+  },
+  {
+    "stdin": "17 19\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case22"
+  },
+  {
+    "stdin": "999999999999999999999999999\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case23"
+  },
+  {
+    "stdin": "",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case24"
+  },
+  {
+    "stdin": "   \n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case25"
+  },
+  {
+    "stdin": "17                                                                                                                              abc\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+    "exit_code": 1,
+    "id": "case26"
+  }
+]

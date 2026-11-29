@@ -1,0 +1,14 @@
+{
+  "rule_version": "midterm-v1",
+  "config_file_sha256": "95248ea73ed4cbd83638bd37485ec8fc9ca66c87eb8cd8becaa058ef0902c0e2",
+  "development_families": [
+    "family01",
+    "family03",
+    "family04"
+  ],
+  "test_families": [
+    "family02",
+    "family05"
+  ],
+  "note": "Frozen before the first test predictions in this implementation. Prior public source review is disclosed; this is not a blind evaluation."
+}

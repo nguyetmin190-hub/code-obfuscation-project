@@ -1,0 +1,11 @@
+{
+  "development": [
+    "family01",
+    "family03",
+    "family04"
+  ],
+  "test": [
+    "family02",
+    "family05"
+  ]
+}

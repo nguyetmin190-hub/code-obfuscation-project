@@ -1,0 +1,7 @@
+{
+  "name": "Obfuscation Lab — Linux",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [5000],
+  "postCreateCommand": "python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt",
+  "portsAttributes": {"5000": {"label": "Obfuscation Lab", "onAutoForward": "notify"}}
+}
