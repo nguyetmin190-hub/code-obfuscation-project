@@ -1,0 +1,187 @@
+{
+  "status": "OK",
+  "function": "sort_sides",
+  "functions": [
+    "sort_sides",
+    "classify_triangle",
+    "is_equal",
+    "_start",
+    "main"
+  ],
+  "blocks": [
+    {
+      "id": "0x11b4",
+      "address": "0x11b4",
+      "instructions": [
+        "push rbp",
+        "mov rbp, rsp",
+        "mov qword ptr [rbp - 0x18], rdi",
+        "mov dword ptr [rbp - 4], 0",
+        "jmp 0x1288"
+      ]
+    },
+    {
+      "id": "0x11c8",
+      "address": "0x11c8",
+      "instructions": [
+        "mov eax, dword ptr [rbp - 4]",
+        "add eax, 1",
+        "mov dword ptr [rbp - 8], eax",
+        "jmp 0x127a"
+      ]
+    },
+    {
+      "id": "0x11d6",
+      "address": "0x11d6",
+      "instructions": [
+        "mov eax, dword ptr [rbp - 4]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm0, qword ptr [rax]",
+        "mov eax, dword ptr [rbp - 8]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm1, qword ptr [rax]",
+        "comisd xmm0, xmm1",
+        "jbe 0x1276"
+      ]
+    },
+    {
+      "id": "0x120c",
+      "address": "0x120c",
+      "instructions": [
+        "mov eax, dword ptr [rbp - 4]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm0, qword ptr [rax]",
+        "movsd qword ptr [rbp - 0x10], xmm0",
+        "mov eax, dword ptr [rbp - 8]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rdx, rax",
+        "mov eax, dword ptr [rbp - 4]",
+        "cdqe",
+        "lea rcx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rcx",
+        "movsd xmm0, qword ptr [rdx]",
+        "movsd qword ptr [rax], xmm0",
+        "mov eax, dword ptr [rbp - 8]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm0, qword ptr [rbp - 0x10]",
+        "movsd qword ptr [rax], xmm0"
+      ]
+    },
+    {
+      "id": "0x1276",
+      "address": "0x1276",
+      "instructions": [
+        "add dword ptr [rbp - 8], 1"
+      ]
+    },
+    {
+      "id": "0x127a",
+      "address": "0x127a",
+      "instructions": [
+        "cmp dword ptr [rbp - 8], 2",
+        "jle 0x11d6"
+      ]
+    },
+    {
+      "id": "0x1284",
+      "address": "0x1284",
+      "instructions": [
+        "add dword ptr [rbp - 4], 1"
+      ]
+    },
+    {
+      "id": "0x1288",
+      "address": "0x1288",
+      "instructions": [
+        "cmp dword ptr [rbp - 4], 1",
+        "jle 0x11c8"
+      ]
+    },
+    {
+      "id": "0x1292",
+      "address": "0x1292",
+      "instructions": [
+        "nop",
+        "nop",
+        "pop rbp",
+        "ret"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "0x11b4",
+      "to": "0x1288",
+      "kind": "jump"
+    },
+    {
+      "from": "0x11c8",
+      "to": "0x127a",
+      "kind": "jump"
+    },
+    {
+      "from": "0x11d6",
+      "to": "0x1276",
+      "kind": "jump"
+    },
+    {
+      "from": "0x11d6",
+      "to": "0x120c",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x120c",
+      "to": "0x1276",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x1276",
+      "to": "0x127a",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x127a",
+      "to": "0x11d6",
+      "kind": "jump"
+    },
+    {
+      "from": "0x127a",
+      "to": "0x1284",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x1284",
+      "to": "0x1288",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x1288",
+      "to": "0x11c8",
+      "kind": "jump"
+    },
+    {
+      "from": "0x1288",
+      "to": "0x1292",
+      "kind": "fallthrough"
+    }
+  ],
+  "unresolved_indirect_edges": 0,
+  "decoded_bytes": 226,
+  "function_bytes": 226,
+  "method": "Linear disassembly, direct branch targets and fall-through; calls not expanded."
+}

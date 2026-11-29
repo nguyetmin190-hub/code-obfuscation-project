@@ -1,0 +1,37 @@
+"""Create offline fixtures for the DOM component test; not used in the live UI."""
+
+from pathlib import Path
+import csv, json, sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from ui.app import app
+from detector.src.service import analyze_file
+from detector.src.cfg import build_cfg
+
+
+def main():
+    with app.test_client() as client:
+        (ROOT / "evidence/ui-test-page.html").write_text(
+            client.get("/").get_data(as_text=True)
+        )
+        fixtures = {
+            url: client.get(url).json
+            for url in ["/api/samples", "/api/rules", "/api/metrics"]
+        }
+    samples = [
+        r
+        for r in csv.DictReader((ROOT / "data/manifest.csv").open())
+        if r["status"] == "OK"
+    ]
+    fixtures["analyses"] = {
+        r["sample_id"]: analyze_file(ROOT / r["path"]) for r in samples
+    }
+    fixtures["cfgs"] = {
+        f'{r["sample_id"]}:main': build_cfg(ROOT / r["path"], "main") for r in samples
+    }
+    (ROOT / "evidence/ui-fixtures.json").write_text(json.dumps(fixtures) + "\n")
+
+
+if __name__ == "__main__":
+    main()

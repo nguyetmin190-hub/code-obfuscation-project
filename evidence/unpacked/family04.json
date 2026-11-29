@@ -1,0 +1,265 @@
+{
+  "family": "family04",
+  "unpack_exit_code": 0,
+  "stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\n        File size         Ratio      Format      Name\n   --------------------   ------   -----------   -----------\n     19648 <-      9624   48.98%   linux/amd64   family04\n\nUnpacked 1 file.\n",
+  "stderr": "",
+  "clean_sha256": "871d48aa4f0ba8893d384f4b9847529d77c0812ba0a6735b2328ecbf81d2b761",
+  "unpacked_sha256": "871d48aa4f0ba8893d384f4b9847529d77c0812ba0a6735b2328ecbf81d2b761",
+  "byte_identical_to_clean": true,
+  "passed": 18,
+  "total": 18,
+  "cases": [
+    {
+      "id": "case01",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case02",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case03",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac deu\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac deu\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case04",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac can\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac can\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case05",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac vuong can\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac vuong can\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case06",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac thuong\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac thuong\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case07",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case08",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case09",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac thuong\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac thuong\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case10",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case11",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case12",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai tam giac\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case13",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case14",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Tam giac vuong\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case15",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Du lieu dau vao khong hop le\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Du lieu dau vao khong hop le\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case16",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Canh phai la so huu han\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Canh phai la so huu han\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case17",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Canh phai la so huu han\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Canh phai la so huu han\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case18",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Du lieu dau vao khong hop le\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Du lieu dau vao khong hop le\n",
+        "exit_code": 1
+      }
+    }
+  ]
+}

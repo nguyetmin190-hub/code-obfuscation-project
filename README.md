@@ -87,3 +87,15 @@ CLI và web gọi cùng `analyze_file(path, config)`. Đổi tên tệp không �
 Xem [docs/PROVENANCE.md](docs/PROVENANCE.md) và [docs/READ_CODE.md](docs/READ_CODE.md).
 
 Mã và tài liệu tích hợp được AI hỗ trợ. Mỗi thành viên cần đọc phần mình trình bày, chạy lại demo và hiểu giới hạn của kết quả.
+
+## Kiểm tra phần JavaScript (tuỳ chọn)
+
+```bash
+npm install
+.venv/bin/python scripts/create_ui_fixtures.py
+npm run test:ui
+```
+
+Đây là kiểm tra DOM mô phỏng với fixture từ detector thật, không phải kiểm tra ảnh giao diện trên trình duyệt thật. Fixture không được dùng trong giao diện demo.
+
+Dockerfile được cung cấp nhưng chưa chạy build Docker trong phiên này.
