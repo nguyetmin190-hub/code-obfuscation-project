@@ -30,6 +30,8 @@ def main():
     fixtures["cfgs"] = {
         f'{r["sample_id"]}:main': build_cfg(ROOT / r["path"], "main") for r in samples
     }
+    for variant in ("clean", "flat"):
+        fixtures["cfgs"][f"family04-{variant}:sort_sides"] = build_cfg(ROOT / f"bin/{variant}/family04", "sort_sides")
     (ROOT / "evidence/ui-fixtures.json").write_text(json.dumps(fixtures) + "\n")
 
 

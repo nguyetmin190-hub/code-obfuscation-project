@@ -1,0 +1,9 @@
+const {JSDOM}=require('jsdom'),fs=require('fs'); const root=process.cwd();
+const f=JSON.parse(fs.readFileSync('evidence/ui-fixtures.json'));
+const dom=new JSDOM(fs.readFileSync('evidence/ui-test-page.html','utf8'),{runScripts:'outside-only',url:'https://lab.test'}),w=dom.window;
+w.fetch=async url=>({ok:true,json:async()=>f[url]||{}}); w.scrollTo=()=>{};w.structuredClone=structuredClone;
+w.eval(fs.readFileSync('ui/static/vendor/dagre/dagre.min.js','utf8')+'\nwindow.dagre=dagre;');w.eval(fs.readFileSync('ui/static/cfg-routing.js','utf8'));w.eval(fs.readFileSync('ui/static/app.js','utf8')+'\nwindow.__layout=computeLayeredLayout;window.__loops=detectLoopEdges;');
+function sample(d){const t=d.match(/[MLCQ]|-?\d+(?:\.\d+)?/g);let i=0,p={x:0,y:0},out=[];while(i<t.length){let c=t[i++];let n=c==='C'?6:c==='Q'?4:2;let a=t.slice(i,i+n).map(Number);i+=n;if(c==='M'){p={x:a[0],y:a[1]};continue;}let b={...p};for(let k=1;k<=100;k++){let u=k/100,v=1-u;if(c==='L')p={x:v*b.x+u*a[0],y:v*b.y+u*a[1]};if(c==='Q')p={x:v*v*b.x+2*v*u*a[0]+u*u*a[2],y:v*v*b.y+2*v*u*a[1]+u*u*a[3]};if(c==='C')p={x:v**3*b.x+3*v*v*u*a[0]+3*v*u*u*a[2]+u**3*a[4],y:v**3*b.y+3*v*v*u*a[1]+3*v*u*u*a[3]+u**3*a[5]};out.push(p);}}return out;}
+let count=0,collisions=[];
+for(const [name,g] of Object.entries(f.cfgs)){if(g.status!=='OK')continue;let loops=w.__loops(g.blocks,g.edges),lay=w.__layout(g.blocks,g.edges,loops,228,64);g.edges.forEach((e,i)=>{count++;let pts=sample(lay.edgePaths.get(i));for(let b of g.blocks){if(b.id===e.from||b.id===e.to)continue;let r=lay.nodesPos.get(b.id);if(pts.some(p=>p.x>r.x+1&&p.x<r.x+227&&p.y>r.y+1&&p.y<r.y+63))collisions.push({name,edge:e,block:b.id});}});}
+console.log(JSON.stringify({edges:count,collisionCount:collisions.length,examples:collisions.slice(0,3)},null,2));dom.window.close();process.exit(collisions.length?1:0);

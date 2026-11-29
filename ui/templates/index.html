@@ -13,7 +13,7 @@
           <span class="brand-mark" aria-hidden="true">ELF</span>
           <span class="brand-text">
             <strong>Obfuscation Lab</strong>
-            <small>Phân tích tĩnh · x86-64</small>
+            <small>Phân tích tĩnh ELF x86-64</small>
           </span>
         </a>
         <nav class="tab-nav" aria-label="Chức năng chính">
@@ -26,7 +26,7 @@
         </nav>
       </div>
       <div class="header-right">
-        <span class="env-badge">Chỉ đọc tĩnh · Không thực thi tệp</span>
+        <span class="env-badge">Chỉ đọc tĩnh, không thực thi tệp</span>
       </div>
     </header>
 
@@ -36,7 +36,7 @@
         <section class="panel toolbar-panel" aria-labelledby="input-heading">
           <div class="panel-head">
             <h1 id="input-heading" class="panel-title">Đầu vào phân tích</h1>
-            <span class="panel-meta">Định dạng ELF 64-bit x86-64 · tối đa 16 MiB</span>
+            <span class="panel-meta">Định dạng ELF 64-bit x86-64, tối đa 16 MiB</span>
           </div>
 
           <div class="input-grid">
@@ -110,31 +110,45 @@
             <section class="panel chart-panel">
               <div class="panel-head">
                 <h2 class="panel-title">Phân bố 256 giá trị byte</h2>
-                <button type="button" class="btn-help" id="help-histogram" aria-label="Giải thích biểu đồ phân bố byte">?</button>
+                <div class="panel-head-actions">
+                  <button type="button" class="btn btn-secondary btn-sm btn-expand" data-expand="histogram" aria-label="Mở rộng biểu đồ phân bố 256 giá trị byte">Mở rộng</button>
+                  <button type="button" class="btn-help" id="help-histogram" aria-label="Giải thích biểu đồ phân bố byte">?</button>
+                </div>
               </div>
               <p class="panel-desc">Trục ngang: giá trị byte (0x00–0xFF). Trục dọc: số lần xuất hiện trong tệp.</p>
-              <svg id="histogram" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Đồ thị phân bố 256 giá trị byte"></svg>
-              <div class="axis-labels">
-                <span>0x00 (NUL)</span>
-                <span>0x41–0x7E (ASCII)</span>
-                <span>0xFF</span>
+              <div id="histogram-slot" class="expand-slot">
+                <div id="histogram-content" class="expandable-content">
+                  <svg id="histogram" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Đồ thị phân bố 256 giá trị byte"></svg>
+                  <div class="axis-labels">
+                    <span>0x00 (NUL)</span>
+                    <span>0x41–0x7E (ASCII)</span>
+                    <span>0xFF</span>
+                  </div>
+                  <div id="tooltip-histogram" class="chart-readout">Di chuột lên cột để xem giá trị byte cụ thể.</div>
+                </div>
               </div>
-              <div id="tooltip-histogram" class="chart-readout">Di chuột lên cột để xem giá trị byte cụ thể.</div>
             </section>
 
             <section class="panel chart-panel">
               <div class="panel-head">
                 <h2 class="panel-title">Entropy theo cửa sổ</h2>
-                <button type="button" class="btn-help" id="help-entropy" aria-label="Giải thích biểu đồ entropy">?</button>
+                <div class="panel-head-actions">
+                  <button type="button" class="btn btn-secondary btn-sm btn-expand" data-expand="entropy" aria-label="Mở rộng biểu đồ entropy theo cửa sổ">Mở rộng</button>
+                  <button type="button" class="btn-help" id="help-entropy" aria-label="Giải thích biểu đồ entropy">?</button>
+                </div>
               </div>
-              <p class="panel-desc">Trục ngang: offset trong tệp. Trục dọc: entropy (0–8 bit/byte). Ngưỡng cao &gt; 7 thường gặp ở dữ liệu nén/mã hóa.</p>
-              <svg id="entropy-chart" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Đồ thị entropy theo cửa sổ"></svg>
-              <div class="axis-labels">
-                <span>Đầu tệp</span>
-                <span>Giữa tệp</span>
-                <span>Cuối tệp</span>
+              <p class="panel-desc">Trục ngang: offset trong tệp. Trục dọc: entropy (0–8 bit/byte). Vùng trên 7 thường gặp ở dữ liệu nén hoặc mã hóa.</p>
+              <div id="entropy-slot" class="expand-slot">
+                <div id="entropy-content" class="expandable-content">
+                  <svg id="entropy-chart" class="chart-svg" viewBox="0 0 640 190" role="img" aria-label="Đồ thị entropy theo cửa sổ"></svg>
+                  <div class="axis-labels">
+                    <span>Đầu tệp</span>
+                    <span>Giữa tệp</span>
+                    <span>Cuối tệp</span>
+                  </div>
+                  <div id="tooltip-entropy" class="chart-readout">Di chuột lên điểm để xem offset, kích thước cửa sổ và entropy.</div>
+                </div>
               </div>
-              <div id="tooltip-entropy" class="chart-readout">Di chuột lên điểm để xem offset, kích thước cửa sổ và entropy.</div>
             </section>
           </div>
 
@@ -157,35 +171,50 @@
         <section class="panel cfg-panel">
           <div class="panel-head">
             <h2 class="panel-title">Đồ thị luồng điều khiển (CFG)</h2>
-            <span class="panel-meta">Hỗ trợ mẫu có sẵn trong bộ dữ liệu</span>
+            <div class="panel-head-actions">
+              <span class="panel-meta">Hỗ trợ mẫu có sẵn trong bộ dữ liệu</span>
+              <button type="button" class="btn btn-secondary btn-sm btn-expand" data-expand="cfg" aria-label="Mở rộng đồ thị luồng điều khiển">Mở rộng</button>
+            </div>
           </div>
 
-          <div class="cfg-toolbar-row">
-            <label class="ctrl-label" for="function">Hàm</label>
-            <select id="function" class="select-compact">
-              <option value="main">main</option>
-            </select>
-            <button type="button" id="cfg-button" class="btn btn-secondary">Vẽ CFG</button>
-            <div class="zoom-controls" aria-label="Thu phóng CFG">
-              <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-out" title="Thu nhỏ">−</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-reset" title="Mặc định">100%</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-in" title="Phóng to">+</button>
-            </div>
-            <span id="cfg-summary" class="cfg-status">Phân tích một mẫu có sẵn để nạp CFG.</span>
-          </div>
-
-          <div class="cfg-layout">
-            <div class="cfg-canvas-wrap" id="cfg-scroll-container">
-              <svg id="cfg" viewBox="0 0 900 360" role="img" aria-label="Đồ thị luồng điều khiển">
-                <text x="450" y="180" text-anchor="middle" fill="#6b7280" font-size="13">Chưa có dữ liệu CFG.</text>
-              </svg>
-            </div>
-            <div class="asm-pane">
-              <div class="asm-head">
-                <span>Hợp ngữ khối lệnh</span>
-                <code id="assembly-title" class="mono">—</code>
+          <div id="cfg-slot" class="expand-slot">
+            <div id="cfg-content" class="expandable-content">
+              <div class="cfg-toolbar-row">
+                <label class="ctrl-label" for="function">Hàm</label>
+                <select id="function" class="select-compact">
+                  <option value="main">main</option>
+                </select>
+                <button type="button" id="cfg-button" class="btn btn-secondary">Vẽ CFG</button>
+                <div class="zoom-controls" aria-label="Thu phóng CFG">
+                  <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-out" title="Thu nhỏ">−</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-reset" title="Mặc định">100%</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="cfg-zoom-in" title="Phóng to">+</button>
+                </div>
+                <div class="cfg-legend" aria-label="Chú giải cạnh CFG">
+                  <span class="legend-chip"><span class="legend-line jump"></span>Nhảy</span>
+                  <span class="legend-chip"><span class="legend-line fallthrough"></span>Tiếp tục</span>
+                  <span class="legend-chip"><span class="legend-line loop"></span>Cạnh vòng lặp</span>
+                </div>
               </div>
-              <pre id="assembly">Chọn một khối trên đồ thị để xem hợp ngữ.</pre>
+
+              <div id="cfg-summary" class="cfg-status-bar" role="status" aria-live="polite">
+                Phân tích một mẫu có sẵn để nạp CFG.
+              </div>
+
+              <div class="cfg-layout">
+                <div class="cfg-canvas-wrap" id="cfg-scroll-container">
+                  <svg id="cfg" viewBox="0 0 900 360" role="img" aria-label="Đồ thị luồng điều khiển">
+                    <text x="450" y="180" text-anchor="middle" fill="#6b7280" font-size="13">Chưa có dữ liệu CFG.</text>
+                  </svg>
+                </div>
+                <div class="asm-pane">
+                  <div class="asm-head">
+                    <span>Hợp ngữ khối lệnh</span>
+                    <code id="assembly-title" class="mono">—</code>
+                  </div>
+                  <pre id="assembly">Chọn một khối trên đồ thị để xem hợp ngữ.</pre>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -270,9 +299,20 @@
     </main>
 
     <footer class="app-footer">
-      <span>Obfuscation Lab · Đồ án 12</span>
-      <span>Phân tích tĩnh dựa trên đặc trưng đo được · Không suy luận nhãn từ tên tệp</span>
+      <span>Obfuscation Lab, Đồ án 12</span>
+      <span>Phân tích tĩnh dựa trên đặc trưng đo được, không suy luận nhãn từ tên tệp</span>
     </footer>
+
+    <!-- Overlay mở rộng cho biểu đồ và CFG -->
+    <div class="expand-overlay" id="expand-overlay" hidden>
+      <div class="expand-dialog" role="dialog" aria-modal="true" aria-labelledby="expand-title">
+        <div class="expand-head">
+          <h2 id="expand-title" class="panel-title">Xem mở rộng</h2>
+          <button type="button" id="expand-close" class="btn btn-secondary btn-sm">Đóng (Esc)</button>
+        </div>
+        <div id="expand-body" class="expand-body"></div>
+      </div>
+    </div>
 
     <!-- Modal giải thích biểu đồ -->
     <div class="modal-backdrop" id="modal-backdrop" hidden>
@@ -285,6 +325,8 @@
       </div>
     </div>
 
+    <script src="{{ url_for('static',filename='vendor/dagre/dagre.min.js') }}" defer></script>
+    <script src="{{ url_for('static',filename='cfg-routing.js') }}" defer></script>
     <script src="{{ url_for('static',filename='app.js') }}" defer></script>
   </body>
 </html>

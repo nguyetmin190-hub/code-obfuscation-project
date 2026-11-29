@@ -2,7 +2,7 @@
 
 Đồ án 12 — kỹ thuật làm rối mã, hướng phân tích/phòng thủ.
 
-Bản giữa kỳ chạy trên **Linux x86_64 + GCC**, gồm 5 chương trình lành tính, 4 biến thể, detector heuristics và giao diện Flask tiếng Việt.
+Bản giữa kỳ chạy trên **Linux x86_64 + GCC**, gồm 5 chương trình lành tính, 4 biến thể, bộ phát hiện dựa trên luật và giao diện Flask tiếng Việt.
 
 ## Chạy nhanh trong GitHub Codespaces
 
@@ -20,7 +20,7 @@ make setup
 make upx
 ```
 
-Installer tải UPX 5.3.1 từ release chính thức và kiểm tra SHA-256 trước khi lưu vào `.tools/upx`. Không có UPX thì pipeline vẫn ghi mẫu UPX là UNAVAILABLE, không thay bằng Clean.
+Bộ cài đặt tải UPX 5.3.1 từ release chính thức và kiểm tra SHA-256 trước khi lưu vào `.tools/upx`. Không có UPX thì pipeline vẫn ghi mẫu UPX là UNAVAILABLE, không thay bằng Clean.
 
 ### 3. Dựng và kiểm tra toàn bộ
 
@@ -42,7 +42,7 @@ Xem hướng dẫn dễ đọc: [docs/START_HERE.html](docs/START_HERE.html).
 
 ## Những gì đã làm
 
-- `src/clean/`: Prime (Bách), thống kê số nguyên (Thư), GCD (Minh), tam giác (Nga), Collatz (Tường).
+- `src/clean/`: kiểm tra số nguyên tố (Bách), thống kê số nguyên (Thư), ước chung lớn nhất (Minh), tam giác (Nga), Collatz (Tường).
 - `src/strings/`: che các chuỗi bằng XOR rồi khôi phục lúc dùng.
 - `src/flat/`: dispatcher `switch` cho một hàm/vòng lặp mỗi family.
 - `bin/`: 20 binary đã build và kiểm tra trong môi trường ghi ở `evidence/build.json`.

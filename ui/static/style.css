@@ -1,6 +1,6 @@
 /* ============================================================
    Obfuscation Lab — Giao diện công cụ phân tích kỹ thuật
-   Không CDN, không gradient/neon, một màu nhấn nhất quán.
+   Không dùng CDN, không gradient/neon, một màu nhấn nhất quán.
    ============================================================ */
 
 :root {
@@ -19,6 +19,9 @@
   --accent-hover: #0043ce;
   --accent-soft: #edf4ff;
   --accent-border: #b8d1ff;
+
+  /* Màu phân biệt cạnh vòng lặp trong CFG */
+  --loop-edge: #b45309;
 
   /* Trạng thái ngữ nghĩa */
   --ok-bg: #ecfdf5;
@@ -89,7 +92,7 @@ code {
   border-radius: 3px;
 }
 
-/* ---------- Header & Tabs ---------- */
+/* ---------- Thanh tiêu đề và điều hướng tab ---------- */
 .app-header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -165,6 +168,7 @@ code {
   padding: 16px 14px;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
+  transition: color 200ms ease, border-color 200ms ease;
 }
 
 .tab-btn:hover {
@@ -186,7 +190,7 @@ code {
   white-space: nowrap;
 }
 
-/* ---------- Layout ---------- */
+/* ---------- Bố cục chính ---------- */
 .container {
   width: 100%;
   max-width: 1320px;
@@ -216,6 +220,13 @@ code {
   margin-bottom: 12px;
 }
 
+.panel-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .panel-title {
   margin: 0;
   font-size: 15px;
@@ -234,7 +245,7 @@ code {
   color: var(--ink-secondary);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Nút bấm ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -247,6 +258,7 @@ code {
   border: 1px solid transparent;
   white-space: nowrap;
   text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 
 .btn:disabled {
@@ -293,8 +305,8 @@ code {
 }
 
 .btn-help {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--surface-alt);
@@ -304,6 +316,7 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: border-color 200ms ease, color 200ms ease;
 }
 
 .btn-help:hover {
@@ -311,7 +324,7 @@ code {
   color: var(--accent);
 }
 
-/* ---------- Inputs (Tab 1) ---------- */
+/* ---------- Khu vực đầu vào (Tab 1) ---------- */
 .input-grid {
   display: grid;
   grid-template-columns: 1fr auto 1fr auto;
@@ -340,6 +353,7 @@ select {
   color: var(--ink);
   padding: 8px 10px;
   font-size: 13px;
+  transition: border-color 200ms ease;
 }
 
 select:hover {
@@ -355,6 +369,22 @@ select:hover {
   font-size: 12px;
   color: var(--ink-muted);
   min-height: 18px;
+}
+
+.sample-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.sample-meta-item {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.sample-meta-item strong {
+  color: var(--ink-secondary);
+  font-weight: 600;
 }
 
 .input-or {
@@ -432,7 +462,7 @@ select:hover {
   to { transform: rotate(360deg); }
 }
 
-/* ---------- Result summary ---------- */
+/* ---------- Kết quả phân tích ---------- */
 .summary-top {
   display: flex;
   align-items: flex-start;
@@ -574,7 +604,7 @@ select:hover {
   margin-top: 4px;
 }
 
-/* ---------- Charts ---------- */
+/* ---------- Biểu đồ và animation xuất hiện nhẹ 200-450ms ---------- */
 .charts-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -597,10 +627,43 @@ select:hover {
 .chart-bar {
   fill: var(--accent);
   opacity: 0.78;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar-appear 260ms ease-out both;
+  transition: opacity 200ms ease;
 }
 
 .chart-bar:hover {
   opacity: 1;
+}
+
+@keyframes bar-appear {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  to {
+    opacity: 0.78;
+    transform: scaleY(1);
+  }
+}
+
+.entropy-polyline {
+  animation: line-draw 380ms ease-out forwards;
+}
+
+@keyframes line-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.entropy-dot {
+  transition: r 200ms ease;
+}
+
+.entropy-dot:hover {
+  r: 5;
 }
 
 .axis-labels {
@@ -622,7 +685,7 @@ select:hover {
   color: var(--ink-secondary);
 }
 
-/* ---------- Feature pills & table ---------- */
+/* ---------- Đặc trưng và bảng ---------- */
 .pill-list {
   display: flex;
   flex-wrap: wrap;
@@ -710,13 +773,13 @@ th {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- CFG ---------- */
+/* ---------- CFG và chú giải ---------- */
 .cfg-toolbar-row {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .ctrl-label {
@@ -730,10 +793,63 @@ th {
   gap: 4px;
 }
 
-.cfg-status {
-  font-size: 12px;
-  color: var(--ink-muted);
+.cfg-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid #9ca3af;
+}
+
+.legend-line.jump {
+  border-top-color: var(--accent);
+}
+
+.legend-line.fallthrough {
+  border-top-color: #6b7280;
+}
+
+.legend-line.loop {
+  border-top: 2px dashed var(--loop-edge);
+}
+
+.cfg-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 7px 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--surface-alt);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.cfg-stat-item strong {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+
+.cfg-stat-warn {
+  color: var(--warn-fg);
+  font-weight: 600;
 }
 
 .cfg-layout {
@@ -747,26 +863,30 @@ th {
   border-radius: 4px;
   background: var(--surface-alt);
   overflow: auto;
-  max-height: 460px;
+  max-height: 500px;
 }
 
 .cfg-canvas-wrap svg {
   display: block;
-  min-width: 520px;
+  min-width: 480px;
 }
 
 .cfg-node {
   cursor: pointer;
+  animation: cfg-fade-in 260ms ease-out both;
 }
 
 .cfg-node rect {
   fill: var(--surface);
   stroke: #9aa5b4;
   stroke-width: 1.25;
+  transition: fill 200ms ease, stroke 200ms ease, stroke-width 200ms ease;
 }
 
-.cfg-node:hover rect {
+.cfg-node:hover rect,
+.cfg-node:focus-visible rect {
   stroke: var(--accent);
+  fill: #f9fbff;
 }
 
 .cfg-node.selected rect {
@@ -782,15 +902,23 @@ th {
   fill: var(--ink);
 }
 
-.cfg-instr {
+.cfg-count {
   font-family: var(--mono);
   font-size: 10px;
   fill: var(--ink-muted);
 }
 
+.cfg-instr {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  fill: var(--ink-secondary);
+}
+
 .cfg-edge {
   fill: none;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
+  animation: cfg-fade-in 280ms ease-out both;
+  transition: opacity 200ms ease, stroke-width 200ms ease;
 }
 
 .cfg-edge.jump {
@@ -798,7 +926,31 @@ th {
 }
 
 .cfg-edge.fallthrough {
-  stroke: #9ca3af;
+  stroke: #6b7280;
+}
+
+.cfg-edge.loop {
+  stroke: var(--loop-edge);
+  stroke-dasharray: 5 3;
+}
+
+.cfg-edge.edge-dim {
+  opacity: 0.25;
+}
+
+.cfg-edge.edge-in,
+.cfg-edge.edge-out {
+  opacity: 1;
+  stroke-width: 2.4;
+}
+
+@keyframes cfg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .asm-pane {
@@ -807,7 +959,7 @@ th {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  max-height: 460px;
+  max-height: 500px;
 }
 
 .asm-head {
@@ -834,7 +986,77 @@ pre#assembly {
   word-break: break-word;
 }
 
-/* ---------- Compare (Tab 2) ---------- */
+/* ---------- Overlay mở rộng toàn màn hình ---------- */
+.expand-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.56);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: cfg-fade-in 200ms ease-out;
+}
+
+.expand-overlay[hidden] {
+  display: none;
+}
+
+.expand-dialog {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: min(96vw, 1440px);
+  height: min(92vh, 920px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.expand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.expand-body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.expand-body .expandable-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.expand-body .chart-svg {
+  max-height: 70vh;
+}
+
+.expand-body .cfg-layout {
+  flex: 1;
+  min-height: 0;
+}
+
+.expand-body .cfg-canvas-wrap,
+.expand-body .asm-pane {
+  max-height: none;
+  height: 100%;
+  min-height: 360px;
+}
+
+/* ---------- Đối chiếu (Tab 2) ---------- */
 .compare-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -886,6 +1108,7 @@ pre#assembly {
   font-size: 12px;
   font-weight: 600;
   padding: 5px 10px;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .mode-btn.active {
@@ -989,12 +1212,12 @@ pre#assembly {
   color: var(--ink-muted);
 }
 
-/* ---------- Modal ---------- */
+/* ---------- Modal giải thích biểu đồ ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(17, 24, 39, 0.45);
-  z-index: 100;
+  z-index: 130;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1045,7 +1268,7 @@ pre#assembly {
   margin: 8px 0 10px 18px;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Chân trang ---------- */
 .app-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
@@ -1079,6 +1302,9 @@ pre#assembly {
   .compare-summary-grid {
     grid-template-columns: 1fr;
   }
+  .cfg-legend {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 680px) {
@@ -1101,9 +1327,12 @@ pre#assembly {
   .kpi-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .cfg-status {
-    margin-left: 0;
+  .expand-overlay {
+    padding: 6px;
+  }
+  .expand-dialog {
     width: 100%;
+    height: 96vh;
   }
 }
 

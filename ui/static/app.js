@@ -20,6 +20,10 @@ const state = {
     a: { mode: 'sample' },
     b: { mode: 'sample' },
   },
+  expand: {
+    activeKey: null,
+    triggerEl: null,
+  },
 };
 
 function el(tag, props = {}) {
@@ -143,7 +147,7 @@ function populateSampleSelects(samples) {
       ...samples.map((s) =>
         el('option', {
           value: s.sample_id,
-          text: `Mã nhóm mẫu ${s.family} · ${s.variant} (${s.split})`,
+          text: `Mã nhóm mẫu ${s.family} — ${s.variant} (${s.split})`,
         }),
       ),
     );
@@ -172,11 +176,21 @@ function updateSampleMeta(sampleId) {
     return;
   }
   const desc = VARIANT_DESC[item.variant] || item.variant;
-  note.textContent = `Mã nhóm mẫu: ${item.family} · Nhãn mẫu (metadata): ${item.variant} (${desc}) · Tập: ${item.split}`;
+  const wrap = el('div', { cls: 'sample-meta-list' });
+  for (const [k, v] of [
+    ['Mã nhóm mẫu:', item.family],
+    ['Nhãn mẫu (metadata):', `${item.variant} (${desc})`],
+    ['Tập:', item.split],
+  ]) {
+    const span = el('span', { cls: 'sample-meta-item' });
+    span.append(document.createTextNode(`${k} `), el('strong', { text: v }));
+    wrap.append(span);
+  }
+  note.replaceChildren(wrap);
 }
 
 /* ============================================================
-   TAB 1: ĐẦU VÀO & PHÂN TÍCH
+   TAB 1: ĐẦU VÀO VÀ PHÂN TÍCH
    ============================================================ */
 function setStatus(text, type = '', loading = false) {
   const bar = $('#input-message');
@@ -278,7 +292,7 @@ function showResult(result) {
   $('#label-explain').textContent = info ? info.explain : `Trạng thái xử lý: ${result.status}`;
 
   const reasonBox = $('#reasons');
-  reasonBox.textContent = (result.reason && result.reason.length) ? result.reason.join('\n') : 'Không có thông tin lý do.';
+  reasonBox.textContent = result.reason && result.reason.length ? result.reason.join('\n') : 'Không có thông tin lý do.';
   reasonBox.className =
     result.status !== 'OK'
       ? 'reason-banner error'
@@ -402,7 +416,7 @@ $('#toggle-details')?.addEventListener('click', () => {
 });
 
 /* ============================================================
-   BIỂU ĐỒ BYTE & ENTROPY
+   BIỂU ĐỒ PHÂN BỐ BYTE VÀ ENTROPY
    ============================================================ */
 function chartHistogram(values) {
   const svg = $('#histogram');
@@ -410,8 +424,9 @@ function chartHistogram(values) {
   svg.replaceChildren();
 
   if (!values || !values.length) {
-    svg.append(svgEl('text', { x: 320, y: 95, 'text-anchor': 'middle', fill: '#6b7280', 'font-size': 12 }));
-    svg.lastChild.textContent = 'Không có dữ liệu phân bố byte.';
+    const msg = svgEl('text', { x: 320, y: 95, 'text-anchor': 'middle', fill: '#6b7280', 'font-size': 12 });
+    msg.textContent = 'Không có dữ liệu phân bố byte.';
+    svg.append(msg);
     if (readout) readout.textContent = 'Không có dữ liệu.';
     return;
   }
@@ -440,7 +455,7 @@ function chartHistogram(values) {
       class: 'chart-bar',
     });
     const hex = `0x${i.toString(16).padStart(2, '0').toUpperCase()}`;
-    withTitle(bar, `${hex} (${i}): ${count.toLocaleString('vi-VN')} byte`);
+    withTitle(bar, `${hex} (dec ${i}): ${count.toLocaleString('vi-VN')} byte`);
     bar.addEventListener('mouseenter', () => {
       if (readout) readout.textContent = `Byte ${hex} (dec ${i}): ${count.toLocaleString('vi-VN')} lần xuất hiện`;
     });
@@ -454,8 +469,9 @@ function chartEntropy(windows) {
   svg.replaceChildren();
 
   if (!windows || !windows.length) {
-    svg.append(svgEl('text', { x: 320, y: 95, 'text-anchor': 'middle', fill: '#6b7280', 'font-size': 12 }));
-    svg.lastChild.textContent = 'Không có dữ liệu cửa sổ entropy.';
+    const msg = svgEl('text', { x: 320, y: 95, 'text-anchor': 'middle', fill: '#6b7280', 'font-size': 12 });
+    msg.textContent = 'Không có dữ liệu cửa sổ entropy.';
+    svg.append(msg);
     if (readout) readout.textContent = 'Không có dữ liệu.';
     return;
   }
@@ -466,16 +482,17 @@ function chartEntropy(windows) {
   const toY = (ent) => PT + plotH * (1 - Math.min(Math.max(ent, 0), 8) / 8);
   const toX = (i) => PL + (i / Math.max(windows.length - 1, 1)) * plotW;
 
-  // Vùng > 7 bit/byte
-  const highRect = svgEl('rect', {
-    x: PL,
-    y: PT,
-    width: plotW,
-    height: toY(7) - PT,
-    fill: '#fee2e2',
-    opacity: '0.5',
-  });
-  svg.append(highRect);
+  // Vùng ngưỡng cao (> 7 bit/byte)
+  svg.append(
+    svgEl('rect', {
+      x: PL,
+      y: PT,
+      width: plotW,
+      height: toY(7) - PT,
+      fill: '#fee2e2',
+      opacity: '0.5',
+    }),
+  );
 
   for (const level of [0, 2, 4, 6, 7, 8]) {
     const y = toY(level);
@@ -495,7 +512,21 @@ function chartEntropy(windows) {
   }
 
   const pts = windows.map((w, i) => `${toX(i).toFixed(1)},${toY(w.entropy).toFixed(1)}`).join(' ');
-  svg.append(svgEl('polyline', { points: pts, fill: 'none', stroke: '#0f62fe', 'stroke-width': 2 }));
+  const poly = svgEl('polyline', {
+    points: pts,
+    fill: 'none',
+    stroke: '#0f62fe',
+    'stroke-width': 2,
+    class: 'entropy-polyline',
+  });
+  svg.append(poly);
+
+  // Tính độ dài đường gấp khúc để chạy animation vẽ nhẹ 380ms
+  const totalLen = typeof poly.getTotalLength === 'function' ? poly.getTotalLength() : 0;
+  if (totalLen > 0) {
+    poly.style.strokeDasharray = String(totalLen);
+    poly.style.strokeDashoffset = String(totalLen);
+  }
 
   windows.forEach((w, i) => {
     const dot = svgEl('circle', {
@@ -503,11 +534,12 @@ function chartEntropy(windows) {
       cy: toY(w.entropy).toFixed(1),
       r: 3,
       fill: w.entropy > 7 ? '#dc2626' : '#0f62fe',
+      class: 'entropy-dot',
     });
-    withTitle(dot, `Offset +${w.offset} B · kích thước ${w.size} B · entropy ${fmt(w.entropy, 3)} bit/byte`);
+    withTitle(dot, `Offset +${w.offset} B, cửa sổ ${w.size} B: entropy ${fmt(w.entropy, 3)} bit/byte`);
     dot.addEventListener('mouseenter', () => {
       if (readout) {
-        readout.textContent = `Offset +${w.offset.toLocaleString('vi-VN')} B · cửa sổ ${w.size} B · entropy = ${fmt(w.entropy, 3)} bit/byte`;
+        readout.textContent = `Offset +${w.offset.toLocaleString('vi-VN')} B, cửa sổ ${w.size} B: entropy = ${fmt(w.entropy, 3)} bit/byte`;
       }
     });
     svg.append(dot);
@@ -552,7 +584,111 @@ $('#download-csv')?.addEventListener('click', () => {
 });
 
 /* ============================================================
-   CFG (CONTROL-FLOW GRAPH)
+   MỞ RỘNG TOÀN MÀN HÌNH / OVERLAY (KHÔNG NHÂN BẢN ID SVG)
+   ============================================================ */
+const EXPAND_CONFIG = {
+  histogram: {
+    title: 'Phân bố 256 giá trị byte',
+    slotId: 'histogram-slot',
+    contentId: 'histogram-content',
+  },
+  entropy: {
+    title: 'Entropy theo cửa sổ',
+    slotId: 'entropy-slot',
+    contentId: 'entropy-content',
+  },
+  cfg: {
+    title: 'Đồ thị luồng điều khiển (CFG)',
+    slotId: 'cfg-slot',
+    contentId: 'cfg-content',
+  },
+};
+
+function getFocusableIn(container) {
+  return [...container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+    .filter((node) => !node.disabled && node.offsetParent !== null);
+}
+
+function openExpand(key, triggerBtn) {
+  const cfg = EXPAND_CONFIG[key];
+  if (!cfg) return;
+  const content = $(`#${cfg.contentId}`);
+  const overlay = $('#expand-overlay');
+  const body = $('#expand-body');
+  if (!content || !overlay || !body) return;
+
+  // Nếu đang mở vùng khác thì trả lại chỗ cũ trước
+  if (state.expand.activeKey) closeExpand(false);
+
+  state.expand.activeKey = key;
+  state.expand.triggerEl = triggerBtn || null;
+  $('#expand-title').textContent = cfg.title;
+
+  // Di chuyển trực tiếp node nội dung thật vào overlay để giữ nguyên id SVG và toàn bộ event
+  body.appendChild(content);
+  overlay.hidden = false;
+  $('#expand-close').focus();
+}
+
+function closeExpand(restoreFocus = true) {
+  const key = state.expand.activeKey;
+  if (!key) return;
+  const cfg = EXPAND_CONFIG[key];
+  const slot = $(`#${cfg.slotId}`);
+  const content = $(`#${cfg.contentId}`);
+  if (slot && content) {
+    slot.appendChild(content);
+  }
+  $('#expand-overlay').hidden = true;
+  const trigger = state.expand.triggerEl;
+  state.expand.activeKey = null;
+  state.expand.triggerEl = null;
+  if (restoreFocus && trigger && typeof trigger.focus === 'function') {
+    trigger.focus();
+  }
+}
+
+function initExpandOverlay() {
+  $$('.btn-expand').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openExpand(btn.dataset.expand, btn);
+    });
+  });
+
+  $('#expand-close')?.addEventListener('click', () => closeExpand(true));
+
+  const overlay = $('#expand-overlay');
+  overlay?.addEventListener('click', (e) => {
+    if (e.target === overlay) closeExpand(true);
+  });
+
+  // Đóng bằng Escape và giữ focus (focus trap) bên trong dialog khi đang mở
+  document.addEventListener('keydown', (e) => {
+    if (!state.expand.activeKey) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeExpand(true);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const dialog = overlay.querySelector('.expand-dialog');
+      const focusables = getFocusableIn(dialog);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+/* ============================================================
+   CFG (CONTROL-FLOW GRAPH) — XẾP TẦNG CÓ HƯỚNG BẰNG DAGRE
    ============================================================ */
 function clearCFG(msg) {
   const svg = $('#cfg');
@@ -590,89 +726,288 @@ async function loadCFG(funcName) {
   renderCFG(data);
 }
 
+/**
+ * Tìm tập các cạnh vòng lặp (back-edge) bằng DFS từ khối entry đầu tiên.
+ */
+function detectLoopEdges(blocks, edges) {
+  const adj = new Map(blocks.map((b) => [b.id, []]));
+  edges.forEach((edge, idx) => {
+    if (adj.has(edge.from) && adj.has(edge.to)) {
+      adj.get(edge.from).push({ to: edge.to, idx });
+    }
+  });
+
+  const color = new Map(); // 0: chưa thăm, 1: đang trên stack DFS, 2: đã xong
+  const loopEdgeIdx = new Set();
+
+  function dfs(u) {
+    color.set(u, 1);
+    for (const item of adj.get(u) || []) {
+      const c = color.get(item.to) || 0;
+      if (c === 1) {
+        loopEdgeIdx.add(item.idx);
+      } else if (c === 0) {
+        dfs(item.to);
+      }
+    }
+    color.set(u, 2);
+  }
+
+  for (const b of blocks) {
+    if ((color.get(b.id) || 0) === 0) dfs(b.id);
+  }
+  return loopEdgeIdx;
+}
+
+/**
+ * Tạo đường cong SVG mượt đi qua chuỗi tọa độ từ dagre.
+ */
+function buildSmoothPath(points) {
+  if (!points || points.length < 2) return '';
+  if (points.length === 2) {
+    return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)} L ${points[1].x.toFixed(1)} ${points[1].y.toFixed(1)}`;
+  }
+  let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const xc = (points[i].x + points[i + 1].x) / 2;
+    const yc = (points[i].y + points[i + 1].y) / 2;
+    d += ` Q ${points[i].x.toFixed(1)} ${points[i].y.toFixed(1)}, ${xc.toFixed(1)} ${yc.toFixed(1)}`;
+  }
+  const last = points[points.length - 1];
+  d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+  return d;
+}
+
+/**
+ * Bố trí CFG theo tầng bằng vendored dagre; fallback an toàn nếu thiếu dagre.
+ */
+function computeLayeredLayout(blocks, edges, loopEdgeIdx, boxW, boxH) {
+  const layout = computeLayeredLayoutBase(blocks, edges, loopEdgeIdx, boxW, boxH);
+  return window.LabCFGRoute.repair(layout, edges, boxW, boxH);
+}
+
+function computeLayeredLayoutBase(blocks, edges, loopEdgeIdx, boxW, boxH) {
+  if (window.dagre && window.dagre.graphlib && typeof window.dagre.layout === 'function') {
+    const g = new window.dagre.graphlib.Graph({ multigraph: true });
+    g.setGraph({ rankdir: 'TB', nodesep: 34, ranksep: 48, marginx: 28, marginy: 28 });
+    g.setDefaultEdgeLabel(() => ({}));
+
+    blocks.forEach((b) => g.setNode(b.id, { width: boxW, height: boxH }));
+    edges.forEach((e, idx) => {
+      // Đảo chiều tạm cạnh vòng lặp trong dagre để giữ khối entry ở trên cùng và tránh xuyên node
+      if (loopEdgeIdx.has(idx)) {
+        g.setEdge(e.to, e.from, { idx, reversedLoop: true }, `e${idx}`);
+      } else {
+        g.setEdge(e.from, e.to, { idx, reversedLoop: false }, `e${idx}`);
+      }
+    });
+
+    window.dagre.layout(g);
+
+    const nodesPos = new Map();
+    let maxRight = 0;
+    let maxBottom = 0;
+    blocks.forEach((b) => {
+      const n = g.node(b.id);
+      const x = n.x - boxW / 2;
+      const y = n.y - boxH / 2;
+      nodesPos.set(b.id, { x, y, cx: n.x, cy: n.y });
+      maxRight = Math.max(maxRight, x + boxW);
+      maxBottom = Math.max(maxBottom, y + boxH);
+    });
+
+    const edgePaths = new Map();
+    let loopChannel = 0;
+    edges.forEach((e, idx) => {
+      const isLoop = loopEdgeIdx.has(idx);
+      const src = nodesPos.get(e.from);
+      const dst = nodesPos.get(e.to);
+
+      if (isLoop && src && dst) {
+        // Cạnh vòng lặp đi vòng ra biên phải ngoài các khối để không cắt ngang khối trung gian
+        loopChannel += 1;
+        const laneX = maxRight + 24 + (loopChannel - 1) * 18;
+        const startX = src.x + boxW;
+        const startY = src.y + boxH * 0.55;
+        const endX = dst.x + boxW;
+        const endY = dst.y + boxH * 0.45;
+        edgePaths.set(
+          idx,
+          `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${laneX.toFixed(1)} ${startY.toFixed(1)}, ${laneX.toFixed(1)} ${endY.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`,
+        );
+        maxRight = Math.max(maxRight, laneX + 16);
+      } else {
+        const edgeObj = g.edge(e.from, e.to, `e${idx}`);
+        if (edgeObj && Array.isArray(edgeObj.points) && edgeObj.points.length >= 2) {
+          edgePaths.set(idx, buildSmoothPath(edgeObj.points));
+        } else if (src && dst) {
+          edgePaths.set(
+            idx,
+            `M ${src.cx.toFixed(1)} ${(src.y + boxH).toFixed(1)} L ${dst.cx.toFixed(1)} ${dst.y.toFixed(1)}`,
+          );
+        }
+      }
+    });
+
+    return {
+      nodesPos,
+      edgePaths,
+      width: Math.max(640, Math.ceil(maxRight + 28)),
+      height: Math.max(300, Math.ceil(maxBottom + 28)),
+    };
+  }
+
+  // Fallback xếp tầng đơn giản theo BFS nếu dagre chưa nạp
+  const depth = new Map([[blocks[0]?.id, 0]]);
+  const q = blocks.length ? [blocks[0].id] : [];
+  while (q.length) {
+    const cur = q.shift();
+    const d = depth.get(cur) || 0;
+    edges.forEach((e) => {
+      if (e.from === cur && !depth.has(e.to)) {
+        depth.set(e.to, d + 1);
+        q.push(e.to);
+      }
+    });
+  }
+  const layers = new Map();
+  blocks.forEach((b) => {
+    const d = depth.get(b.id) ?? 0;
+    if (!layers.has(d)) layers.set(d, []);
+    layers.get(d).push(b);
+  });
+
+  const nodesPos = new Map();
+  let maxRight = 640;
+  let maxBottom = 300;
+  for (const [d, list] of layers.entries()) {
+    list.forEach((b, col) => {
+      const x = 28 + col * (boxW + 34);
+      const y = 28 + d * (boxH + 48);
+      nodesPos.set(b.id, { x, y, cx: x + boxW / 2, cy: y + boxH / 2 });
+      maxRight = Math.max(maxRight, x + boxW + 28);
+      maxBottom = Math.max(maxBottom, y + boxH + 28);
+    });
+  }
+  const edgePaths = new Map();
+  edges.forEach((e, idx) => {
+    const a = nodesPos.get(e.from);
+    const b = nodesPos.get(e.to);
+    if (a && b) {
+      edgePaths.set(idx, `M ${a.cx} ${a.y + boxH} L ${b.cx} ${b.y}`);
+    }
+  });
+  return { nodesPos, edgePaths, width: maxRight, height: maxBottom };
+}
+
 function renderCFG(data) {
-  const MAX_BLOCKS = 40;
+  const MAX_BLOCKS = 80;
   const blocks = data.blocks.slice(0, MAX_BLOCKS);
   const shownIds = new Set(blocks.map((b) => b.id));
-  const COLS = 3, BW = 220, BH = 54, GX = 64, GY = 40;
+  const visibleEdges = [];
+  let hiddenEdges = 0;
 
-  const pos = new Map(
-    blocks.map((b, i) => [
-      b.id,
-      {
-        x: 24 + (i % COLS) * (BW + GX),
-        y: 24 + Math.floor(i / COLS) * (BH + GY),
-      },
-    ]),
-  );
+  data.edges.forEach((edge) => {
+    if (shownIds.has(edge.from) && shownIds.has(edge.to)) {
+      visibleEdges.push(edge);
+    } else {
+      hiddenEdges += 1;
+    }
+  });
 
-  const svgW = COLS * (BW + GX) + 24;
-  const svgH = Math.max(280, Math.ceil(blocks.length / COLS) * (BH + GY) + 40);
+  const loopEdgeIdx = detectLoopEdges(blocks, visibleEdges);
+  const BW = 228;
+  const BH = 64;
+  const layout = computeLayeredLayout(blocks, visibleEdges, loopEdgeIdx, BW, BH);
+
   const svg = $('#cfg');
   svg.replaceChildren();
-  svg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+  svg.setAttribute('viewBox', `0 0 ${layout.width} ${layout.height}`);
+  svg.style.width = `${layout.width}px`;
 
   const defs = svgEl('defs');
   for (const [id, color] of [
     ['arrow-jump', '#0f62fe'],
-    ['arrow-fall', '#9ca3af'],
+    ['arrow-fall', '#6b7280'],
+    ['arrow-loop', '#b45309'],
   ]) {
-    const m = svgEl('marker', {
+    const marker = svgEl('marker', {
       id,
       viewBox: '0 0 10 10',
       refX: 9,
       refY: 5,
-      markerWidth: 5,
-      markerHeight: 5,
+      markerWidth: 6,
+      markerHeight: 6,
       orient: 'auto-start-reverse',
     });
-    m.append(svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: color }));
-    defs.append(m);
+    marker.append(svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: color }));
+    defs.append(marker);
   }
   svg.append(defs);
 
-  let hiddenEdges = 0;
-  data.edges.forEach((edge) => {
-    if (!shownIds.has(edge.from) || !shownIds.has(edge.to)) {
-      hiddenEdges += 1;
-      return;
-    }
-    const a = pos.get(edge.from);
-    const b = pos.get(edge.to);
-    const isJump = edge.kind === 'jump';
-    const x1 = a.x + BW / 2;
-    const y1 = a.y + BH;
-    const x2 = b.x + BW / 2;
-    const y2 = b.y;
-    const dy = Math.max(Math.abs(y2 - y1) * 0.45, 24);
+  const edgeNodes = [];
+  visibleEdges.forEach((edge, idx) => {
+    const d = layout.edgePaths.get(idx);
+    if (!d) return;
+    const isLoop = loopEdgeIdx.has(idx);
+    const kindClass = isLoop ? 'loop' : edge.kind === 'jump' ? 'jump' : 'fallthrough';
+    const markerId = isLoop ? 'arrow-loop' : edge.kind === 'jump' ? 'arrow-jump' : 'arrow-fall';
+    const kindLabel = isLoop
+      ? (edge.kind === 'jump' ? 'Nhảy (vòng lặp)' : 'Tiếp tục (vòng lặp)')
+      : (edge.kind === 'jump' ? 'Nhảy' : 'Tiếp tục');
+
     const path = svgEl('path', {
-      d: `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`,
-      class: `cfg-edge ${isJump ? 'jump' : 'fallthrough'}`,
-      'marker-end': isJump ? 'url(#arrow-jump)' : 'url(#arrow-fall)',
+      d,
+      class: `cfg-edge ${kindClass}`,
+      'marker-end': `url(#${markerId})`,
+      'data-from': edge.from,
+      'data-to': edge.to,
     });
-    withTitle(path, `${edge.from} → ${edge.to} (${edge.kind})`);
+    withTitle(path, `${edge.from} -> ${edge.to} (${kindLabel})`);
+    edgeNodes.push(path);
     svg.append(path);
   });
 
+  function highlightEdgesForBlock(blockId) {
+    edgeNodes.forEach((path) => {
+      const from = path.getAttribute('data-from');
+      const to = path.getAttribute('data-to');
+      path.classList.remove('edge-in', 'edge-out', 'edge-dim');
+      if (from === blockId) path.classList.add('edge-out');
+      else if (to === blockId) path.classList.add('edge-in');
+      else path.classList.add('edge-dim');
+    });
+  }
+
   blocks.forEach((block, idx) => {
-    const p = pos.get(block.id);
+    const pos = layout.nodesPos.get(block.id);
+    if (!pos) return;
     const g = svgEl('g', {
       class: 'cfg-node',
       tabindex: 0,
       role: 'button',
       'aria-label': `Khối ${block.address}, ${block.instructions.length} lệnh`,
     });
-    g.append(svgEl('rect', { x: p.x, y: p.y, width: BW, height: BH, rx: 4 }));
+    g.append(svgEl('rect', { x: pos.x, y: pos.y, width: BW, height: BH, rx: 4 }));
 
-    const addr = svgEl('text', { x: p.x + 10, y: p.y + 20, class: 'cfg-addr' });
+    const addr = svgEl('text', { x: pos.x + 10, y: pos.y + 19, class: 'cfg-addr' });
     addr.textContent = block.address;
-    const instr = svgEl('text', { x: p.x + 10, y: p.y + 38, class: 'cfg-instr' });
-    instr.textContent = `${block.instructions.length} lệnh · ${(block.instructions.at(-1) || '').slice(0, 24)}`;
-    g.append(addr, instr);
+
+    const count = svgEl('text', { x: pos.x + BW - 10, y: pos.y + 19, 'text-anchor': 'end', class: 'cfg-count' });
+    count.textContent = `${block.instructions.length} lệnh`;
+
+    const firstInstr = block.instructions[0] || '';
+    const lastInstr = block.instructions.at(-1) || '';
+    const preview = firstInstr === lastInstr ? firstInstr : `${firstInstr} ... ${lastInstr}`;
+    const instr = svgEl('text', { x: pos.x + 10, y: pos.y + 42, class: 'cfg-instr' });
+    instr.textContent = preview.length > 29 ? `${preview.slice(0, 28)}…` : preview;
+
+    g.append(addr, count, instr);
 
     const activate = () => {
-      svg.querySelectorAll('.selected').forEach((n) => n.classList.remove('selected'));
+      svg.querySelectorAll('.cfg-node.selected').forEach((n) => n.classList.remove('selected'));
       g.classList.add('selected');
+      highlightEdgesForBlock(block.id);
       $('#assembly').textContent = `${data.function} / ${block.address}\n\n${block.instructions.join('\n')}`;
       $('#assembly-title').textContent = block.address;
     };
@@ -688,14 +1023,42 @@ function renderCFG(data) {
     if (idx === 0) activate();
   });
 
-  const parts = [`${data.blocks.length} khối`, `${data.edges.length} cạnh trực tiếp`];
+  // Cập nhật thanh tóm tắt có cấu trúc, không dùng dấu chấm giữa
+  const summaryBar = $('#cfg-summary');
+  const items = [
+    ['Khối', `${data.blocks.length}`],
+    ['Cạnh trực tiếp', `${data.edges.length}`],
+    ['Cạnh vòng lặp', `${loopEdgeIdx.size}`],
+  ];
+  summaryBar.replaceChildren(
+    ...items.map(([k, v]) => {
+      const span = el('span', { cls: 'cfg-stat-item' });
+      span.append(document.createTextNode(`${k}: `), el('strong', { text: v }));
+      return span;
+    }),
+  );
+
   if (data.unresolved_indirect_edges > 0) {
-    parts.push(`${data.unresolved_indirect_edges} nhảy gián tiếp chưa giải`);
+    summaryBar.append(
+      el('span', {
+        cls: 'cfg-stat-item cfg-stat-warn',
+        text: `Nhảy gián tiếp chưa giải: ${data.unresolved_indirect_edges}`,
+      }),
+    );
+  } else {
+    summaryBar.append(
+      el('span', { cls: 'cfg-stat-item', text: 'Nhảy gián tiếp chưa giải: 0' }),
+    );
   }
-  if (data.blocks.length > MAX_BLOCKS) {
-    parts.push(`đang hiện ${MAX_BLOCKS}/${data.blocks.length} khối đầu (${hiddenEdges} cạnh chưa hiện)`);
+
+  if (data.blocks.length > MAX_BLOCKS || hiddenEdges > 0) {
+    summaryBar.append(
+      el('span', {
+        cls: 'cfg-stat-item cfg-stat-warn',
+        text: `Giới hạn hiển thị: ${MAX_BLOCKS}/${data.blocks.length} khối (ẩn ${hiddenEdges} cạnh liên quan)`,
+      }),
+    );
   }
-  $('#cfg-summary').textContent = parts.join(' · ');
 }
 
 $('#cfg-button')?.addEventListener('click', () => {
@@ -784,7 +1147,7 @@ function initCompareSides() {
       fileName.textContent = `${f.name} (${fmtBytes(f.size)})`;
       fileBtn.textContent = 'Thay tệp…';
       if (f.size > MAX_UPLOAD_BYTES) {
-        setSideStatus(side, `Lỗi: tệp vượt quá 16 MiB.`, 'error');
+        setSideStatus(side, 'Lỗi: tệp vượt quá 16 MiB.', 'error');
       } else {
         setSideStatus(side, `Sẵn sàng tải lên: ${f.name}`, '');
       }
@@ -801,7 +1164,6 @@ function readSideInput(side) {
       throw new Error(`Bên ${side.toUpperCase()}: tệp "${file.name}" vượt giới hạn 16 MiB.`);
     }
     return {
-      mode: 'upload',
       label: `Tệp tải lên: ${file.name} (${fmtBytes(file.size)})`,
       run: () => analyzeUploadedFile(file),
     };
@@ -812,7 +1174,6 @@ function readSideInput(side) {
   if (!sampleId) throw new Error(`Bên ${side.toUpperCase()}: chưa chọn mẫu có sẵn.`);
   const text = sel.selectedOptions[0]?.textContent || sampleId;
   return {
-    mode: 'sample',
     label: text,
     run: () => analyzeSampleById(sampleId),
   };
@@ -825,7 +1186,8 @@ $('#compare-button')?.addEventListener('click', async () => {
   msg.className = 'status-inline';
   msg.textContent = '';
 
-  let inputA, inputB;
+  let inputA;
+  let inputB;
   let valid = true;
 
   try {
@@ -913,7 +1275,7 @@ function renderComparison(sideA, sideB) {
     const verdict = res.status === 'OK' ? res.predicted_label : res.status;
     const box = el('div', { cls: 'compare-verdict-box' });
     box.append(
-      el('div', { cls: 'summary-kicker', text: `${tag} · Nhãn dự đoán` }),
+      el('div', { cls: 'summary-kicker', text: `${tag}: Nhãn dự đoán` }),
       el('div', { cls: `verdict ${labelClass(verdict)}`, text: verdict || '—' }),
       el('div', { cls: 'compare-verdict-source', text: item.label }),
       el('div', { cls: 'compare-verdict-reason', text: (res.reason || []).join(' ') || '—' }),
@@ -995,16 +1357,13 @@ function renderComparison(sideA, sideB) {
   });
   note.style.marginTop = '10px';
 
-  out.replaceChildren(
-    el('div', { cls: 'panel-head' }),
-    summaryGrid,
-    wrap,
-    note,
-  );
-  out.firstChild.append(
+  const head = el('div', { cls: 'panel-head' });
+  head.append(
     el('h2', { cls: 'panel-title', text: 'Kết quả đối chiếu' }),
     el('span', { cls: 'panel-meta', text: `Luật ${a.rule_version || b.rule_version || '—'}` }),
   );
+
+  out.replaceChildren(head, summaryGrid, wrap, note);
   out.hidden = false;
 }
 
@@ -1056,7 +1415,7 @@ function initModals() {
     if (e.target === backdrop) backdrop.hidden = true;
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !backdrop.hidden) backdrop.hidden = true;
+    if (e.key === 'Escape' && backdrop && !backdrop.hidden) backdrop.hidden = true;
   });
 }
 
@@ -1066,6 +1425,7 @@ function initModals() {
 (async function init() {
   initTabs();
   initCompareSides();
+  initExpandOverlay();
   initModals();
 
   try {
