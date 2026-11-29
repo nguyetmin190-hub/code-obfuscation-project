@@ -1,7 +1,13 @@
 # Test cases — family05 (Collatz)
 
-Chương trình nhận 1 số nguyên dương `n` qua **stdin** (nhập trực tiếp từ bàn phím).
+Chương trình nhận 1 dòng chứa 1 số nguyên dương `n` qua **stdin** (nhập trực tiếp từ bàn phím).
 Miền giá trị hợp lệ: **1 ≤ n ≤ 1,000,000,000 (10^9)**.
+
+**Quy ước stdout của ca lỗi:** chương trình chỉ in banner và dòng nhắc nhập. Dòng nhắc nhập **kết thúc bằng đúng một dấu cách và KHÔNG có ký tự xuống dòng** phía sau. Dạng chuỗi chính xác (đặt trong dấu nháy kép để thấy dấu cách cuối):
+
+`"=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): "`
+
+Input của mỗi ca kết thúc bằng một ký tự xuống dòng `\n`.
 
 ---
 
@@ -38,12 +44,8 @@ Miền giá trị hợp lệ: **1 ≤ n ≤ 1,000,000,000 (10^9)**.
 ## Case 3 — Input không hợp lệ: n ≤ 0
 
 - **Input (stdin):** `-5`
-- **Stdout mong đợi:**
-  ```
-  === CHUONG TRINH COLLATZ (family05) ===
-  Nhap mot so nguyen duong n (1 <= n <= 1000000000):
-  ```
-  (chỉ in đến dòng nhắc nhập, không in dòng "Bat dau...")
+- **Stdout mong đợi:** `"=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): "`
+  (dòng nhắc nhập kết thúc bằng một dấu cách, không có xuống dòng; không in dòng "Bat dau...")
 - **Stderr mong đợi:**
   ```
   LOI: n phai la so nguyen duong (n > 0). Gia tri nhan duoc: -5
@@ -53,6 +55,9 @@ Miền giá trị hợp lệ: **1 ≤ n ≤ 1,000,000,000 (10^9)**.
 ---
 
 ## Case phụ (không bắt buộc, dùng để kiểm tra thêm)
+
+Mọi ca phụ dưới đây đều có stdout giống Case 3:
+`"=== CHUONG TRINH COLLATZ (family05) ===\nNhap mot so nguyen duong n (1 <= n <= 1000000000): "`
 
 ### Case 4 — n = 0 (biên giá trị 0)
 - **Input:** `0`
@@ -69,6 +74,21 @@ Miền giá trị hợp lệ: **1 ≤ n ≤ 1,000,000,000 (10^9)**.
 - **Stderr:** `LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.`
 - **Exit code:** `1`
 
+### Case 7 — Số thập phân
+- **Input:** `1.5`
+- **Stderr:** `LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.`
+- **Exit code:** `1`
+
+### Case 8 — Số kèm chữ phía sau
+- **Input:** `6abc`
+- **Stderr:** `LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.`
+- **Exit code:** `1`
+
+### Case 9 — Số vượt phạm vi long long
+- **Input:** `99999999999999999999`
+- **Stderr:** `LOI: So nhap vao nam ngoai pham vi so nguyen 64 bit.`
+- **Exit code:** `1`
+
 ---
 
-**Trạng thái:** Đã tự biên dịch (`gcc -O0 -g -Wall -Wextra`) và chạy thử tất cả các ca trên, kết quả khớp với mong đợi.
+**Trạng thái:** Đã tự biên dịch (`gcc -O0 -g -Wall -Wextra`, không cảnh báo) và chạy thử tất cả các ca trên, kết quả khớp với mong đợi (stdout, stderr và mã thoát).
