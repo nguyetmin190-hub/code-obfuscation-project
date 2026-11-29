@@ -20,7 +20,7 @@ STEPS = [
     ],
     ["-m", "evaluation.score"],
     ["scripts/export_evidence.py"],
-    ["-m", "pytest", "-q"],
+    ["-m", "pytest", "-q", "--junitxml=evidence/pytest.xml"],
 ]
 if __name__ == "__main__":
     for args in STEPS:
