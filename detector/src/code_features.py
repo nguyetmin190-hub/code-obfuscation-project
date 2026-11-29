@@ -28,7 +28,7 @@ def extract_code_features(path):
     md = Cs(CS_ARCH_X86, CS_MODE_64)
     md.detail = True
     md.skipdata = True
-    # Function boundaries are numeric ranges; names never enter classifier features.
+    # Ranh giới hàm được biểu diễn bằng khoảng địa chỉ; tên hàm không được dùng làm đặc trưng phân loại.
     functions = []
     for symbols in elf.iter_sections():
         if symbols["sh_type"] not in ("SHT_SYMTAB", "SHT_DYNSYM"):

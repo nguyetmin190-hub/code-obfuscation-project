@@ -1,27 +1,9 @@
 /*
- * family05.c - Chuong trinh Collatz (Day so 3n+1)
- * Tac gia: Tuong (family05)
- *
- * Mo ta:
- *   - Doc mot dong tu ban phim (stdin) bang fgets, doi sang so nguyen
- *     bang strtoll. Dong nhap phai la mot so nguyen thap phan duy nhat
- *     (cho phep khoang trang o dau va o cuoi); "1.5" hay "6abc" bi tu choi.
- *   - Lap theo quy tac Collatz cho den khi n = 1:
- *       n chan -> n = n / 2
- *       n le   -> n = 3*n + 1
- *   - Dem so buoc da thuc hien va in ket qua.
- *
- * Mien gia tri hop le cong bo:
- *   1 <= n <= 1,000,000,000 (10^9)
- *
- * An toan:
- *   - Kiem tra dong nhap bi cat (qua dai so voi bo dem).
- *   - Kiem tra tran so (overflow) truoc khi tinh 3*n + 1.
- *   - Gioi han so vong lap toi da (MAX_STEPS) vi day Collatz
- *     CHUA duoc chung minh la luon hoi tu voi moi so nguyen duong
- *     (day la gia thuyet toan hoc chua co loi giai tong quat).
+ * Mã nhóm mẫu: family05
+ * Người phụ trách: Tường
+ * Chức năng: Tính số bước của dãy Collatz.
+ * Hồ sơ và quy ước nhập/xuất: docs/families/family05.md
  */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
@@ -59,9 +41,9 @@ static const char *lab_string(unsigned index) {
 }
 
 
-#define N_MAX_INPUT 1000000000L  /* gioi han dau vao cong bo: 10^9 */
-#define MAX_STEPS 100000          /* gioi han so buoc lap toi da */
-#define BUF_SIZE 256              /* kich thuoc bo dem doc mot dong */
+#define N_MAX_INPUT 1000000000L  /* giới hạn đầu vào công bố: 10^9 */
+#define MAX_STEPS 100000          /* giới hạn số bước lặp tối đa */
+#define BUF_SIZE 256              /* kích thước bộ đệm đọc một dòng */
 
 int main(void) {
     char buf[BUF_SIZE];
@@ -76,7 +58,7 @@ int main(void) {
         return 1;
     }
 
-    /* Dong bi cat: bo dem day ma khong gap ky tu xuong dong */
+    /* Dòng bị cắt: bộ đệm đầy nhưng chưa gặp ký tự xuống dòng. */
     if (strchr(buf, '\n') == NULL && strlen(buf) == sizeof(buf) - 1) {
         fprintf(stderr, lab_string(3));
         return 1;
@@ -86,7 +68,7 @@ int main(void) {
     n = strtoll(buf, &end, 10);
 
     if (end == buf) {
-        /* khong doc duoc chu so nao */
+        /* không đọc được chữ số nào */
         fprintf(stderr, lab_string(4));
         return 1;
     }
@@ -96,7 +78,7 @@ int main(void) {
         return 1;
     }
 
-    /* bo qua khoang trang sau so; con ky tu khac thi bao loi */
+    /* bỏ qua khoảng trắng sau số; báo lỗi nếu còn ký tự khác */
     while (*end != '\0' && isspace((unsigned char)*end)) {
         end++;
     }
@@ -128,10 +110,10 @@ int main(void) {
         }
 
         if (current % 2 == 0) {
-            /* nhanh chan */
+            /* nhánh chẵn */
             current = current / 2;
         } else {
-            /* nhanh le: kiem tra tran truoc khi tinh 3*n + 1 */
+            /* nhánh lẻ: kiểm tra tràn trước khi tính 3*n + 1 */
             if (current > (LLONG_MAX - 1) / 3) {
                 fprintf(stderr, lab_string(12), steps);
                 return 3;

@@ -1,4 +1,4 @@
-"""Rebuild data, evaluate a fixed rule set, then run integration checks."""
+"""Dựng lại dữ liệu, đánh giá bộ luật đã chốt và chạy kiểm thử tích hợp."""
 
 from pathlib import Path
 import subprocess, sys

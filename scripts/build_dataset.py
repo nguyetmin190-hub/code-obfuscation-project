@@ -1,4 +1,4 @@
-"""Build and regression-test only the five trusted benign programs."""
+"""Biên dịch và kiểm thử hồi quy năm chương trình lành tính của nhóm."""
 
 from pathlib import Path
 import csv, hashlib, json, platform, shutil, subprocess, sys

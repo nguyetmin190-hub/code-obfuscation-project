@@ -1,3 +1,9 @@
+/*
+ * Mã nhóm mẫu: family03
+ * Người phụ trách: Minh
+ * Chức năng: Tìm ước chung lớn nhất.
+ * Hồ sơ và quy ước nhập/xuất: docs/families/family03.md
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>

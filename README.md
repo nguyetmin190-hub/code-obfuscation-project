@@ -82,12 +82,6 @@ CLI và web gọi cùng `analyze_file(path, config)`. Đổi tên tệp không �
 - Build debug `-O0 -g` nhất quán. Chưa có thí nghiệm riêng về `-O2`, stripping hoặc compiler khác.
 - Flask dùng cho demo trong môi trường riêng, không phải dịch vụ upload công khai.
 
-## Nguồn gốc và phần nhóm cần học
-
-Xem [docs/PROVENANCE.md](docs/PROVENANCE.md) và [docs/READ_CODE.md](docs/READ_CODE.md).
-
-Mã và tài liệu tích hợp được AI hỗ trợ. Mỗi thành viên cần đọc phần mình trình bày, chạy lại demo và hiểu giới hạn của kết quả.
-
 ## Kiểm tra phần JavaScript (tuỳ chọn)
 
 ```bash

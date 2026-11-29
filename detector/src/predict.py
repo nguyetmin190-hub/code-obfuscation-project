@@ -28,7 +28,7 @@ def main():
                 continue
             if row["status"] != "OK":
                 continue
-            # Ground truth remains in manifest; never pass it into classifier.
+            # Nhãn thực chỉ nằm trong bảng kê mẫu; không truyền nhãn này vào bộ phân loại.
             result = analyze_file(ROOT / row["path"], args.config)
             if result["sha256"] != row["sha256"]:
                 result.update(

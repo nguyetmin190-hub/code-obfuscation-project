@@ -51,7 +51,7 @@ def get_samples():
 def analyze():
     if "file" in request.files:
         upload = request.files["file"]
-        # A temporary static-analysis input, never executed or imported.
+        # Lưu tạm dữ liệu để phân tích tĩnh; không thực thi hoặc nạp tệp như một mô-đun.
         with tempfile.TemporaryDirectory(prefix="obfuscation-upload-") as tmp:
             path = Path(tmp) / "input.bin"
             upload.save(path)

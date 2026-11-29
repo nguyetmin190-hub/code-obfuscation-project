@@ -204,3 +204,25 @@ def test_stripped_binary_reports_incomplete_evidence(tmp_path):
     assert result["status"] == "OK"
     assert result["predicted_label"] == "UNKNOWN"
     assert result["features"]["max_immediate_compare_values"] is None
+
+
+def test_cfg_conditional_loop_and_return_semantics(monkeypatch):
+    # Chuỗi lệnh tự dựng có nhánh điều kiện, vòng lặp, nhảy thẳng và hai lệnh ret.
+    # Địa chỉ đích được tính trực tiếp từ độ dài lệnh và độ dời tương đối.
+    from detector.src import cfg as cfg_module
+    code = bytes.fromhex('85ff 7407 ffcf 75fc eb04 90 31c0 c3 b801000000 c3')
+    class TextSection:
+        def __getitem__(self, key):
+            assert key == 'sh_addr'
+            return 0
+        def data(self):
+            return code
+    monkeypatch.setattr(cfg_module, 'function_ranges', lambda path: (None, TextSection(), {'fixture': (0, len(code))}))
+    graph = cfg_module.build_cfg(None, 'fixture')
+    assert {b['id'] for b in graph['blocks']} == {'0x0', '0x4', '0x8', '0xa', '0xb', '0xe'}
+    assert {(e['from'], e['to'], e['kind']) for e in graph['edges']} == {
+        ('0x0', '0xb', 'jump'), ('0x0', '0x4', 'fallthrough'),
+        ('0x4', '0x4', 'jump'), ('0x4', '0x8', 'fallthrough'),
+        ('0x8', '0xe', 'jump'), ('0xa', '0xb', 'fallthrough'),
+    }
+    assert graph['unresolved_indirect_edges'] == 0

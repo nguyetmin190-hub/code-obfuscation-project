@@ -1,4 +1,4 @@
-"""Execute only the team's known benign binaries; never called by the upload UI."""
+"""Chỉ chạy các tệp thực thi lành tính đã biết của nhóm; giao diện tải tệp không gọi chức năng này."""
 
 from pathlib import Path
 import argparse, json, subprocess

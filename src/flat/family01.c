@@ -1,3 +1,9 @@
+/*
+ * Mã nhóm mẫu: family01
+ * Người phụ trách: Bách
+ * Chức năng: Kiểm tra số nguyên tố.
+ * Hồ sơ và quy ước nhập/xuất: docs/families/family01.md
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
@@ -7,7 +13,7 @@
 #define MAX_VALUE 1000000000LL
 #define INPUT_SIZE 128
 
-/* Read one decimal integer from the first input line. */
+/* Đọc một số nguyên thập phân từ dòng nhập đầu tiên. */
 static int read_number(long long *result) {
     char line[INPUT_SIZE];
     char *end;
@@ -17,7 +23,7 @@ static int read_number(long long *result) {
         return 0;
     }
 
-    /* Reject an incomplete line instead of accepting its truncated prefix. */
+    /* Từ chối dòng quá dài để tránh chấp nhận nhầm phần đầu bị cắt. */
     if (strchr(line, '\n') == NULL) {
         int next = getchar();
         if (next != EOF) {
@@ -42,7 +48,7 @@ static int read_number(long long *result) {
     return 1;
 }
 
-/* Test divisibility up to sqrt(n), without multiplying divisor * divisor. */
+/* Thử các ước đến căn bậc hai của n; dùng phép chia để tránh tràn khi nhân hai ước. */
 int is_prime(long long n) {
 long long divisor = 3;
     volatile unsigned state = 10;

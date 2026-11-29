@@ -1,4 +1,4 @@
-"""Transparent toy-dataset heuristics, not a malware classifier."""
+"""Bộ luật phát hiện dấu hiệu làm rối trên dữ liệu thực nghiệm nhỏ; không phân loại mã độc."""
 
 
 def classify(features, config):

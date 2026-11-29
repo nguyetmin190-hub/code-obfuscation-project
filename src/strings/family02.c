@@ -1,4 +1,9 @@
-
+/*
+ * Mã nhóm mẫu: family02
+ * Người phụ trách: Thư
+ * Chức năng: Thống kê danh sách số nguyên.
+ * Hồ sơ và quy ước nhập/xuất: docs/families/family02.md
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>

@@ -1,4 +1,4 @@
-"""Generate reproducible benign teaching variants; not a general C obfuscator."""
+"""Tạo các biến thể lành tính có thể tái lập cho đồ án; không phải công cụ làm rối C tổng quát."""
 
 from pathlib import Path
 import re
@@ -165,7 +165,7 @@ def flat_source(text, family):
     return text[:start] + body + text[end + 1 :]
 
 
-# Tokenization skips comments, char literals and preprocessor include paths.
+# Bộ tách từ bỏ qua ghi chú, hằng ký tự và đường dẫn trong chỉ thị include.
 TOKENS = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|\'(?:\\.|[^\'\\])*\'|"(?:\\.|[^"\\])*"')
 
 
@@ -176,7 +176,7 @@ def strings_source(text):
         token = m.group()
         if not token.startswith('"'):
             return token
-        # Our five sources contain ASCII narrow literals only, no concatenated or wide strings.
+        # Năm mã nguồn chỉ dùng hằng chuỗi ASCII thông thường, không có chuỗi nối liền hoặc chuỗi ký tự rộng.
         value = (
             bytes(token[1:-1], "ascii").decode("unicode_escape").encode("latin1")
             + b"\0"
@@ -185,11 +185,11 @@ def strings_source(text):
         literals.append(value)
         return f"lab_string({idx})"
 
-    # Preserve all preprocessor directives verbatim.
+    # Giữ nguyên toàn bộ chỉ thị tiền xử lý.
     parts = []
     for line in text.splitlines(keepends=True):
         parts.append(line if line.lstrip().startswith("#") else line)
-    # Whole-file scanner preserves multi-line comments.
+    # Bộ quét toàn tệp giữ nguyên ghi chú nhiều dòng.
     transformed = TOKENS.sub(replace, "".join(parts))
     arrays = []
     for i, v in enumerate(literals):
@@ -219,7 +219,7 @@ static const char *lab_string(unsigned index) {{
 }}
 """
     )
-    # Insert helper after include directives, before functions.
+    # Chèn hàm hỗ trợ sau các chỉ thị include và trước các hàm của chương trình.
     lines = transformed.splitlines(keepends=True)
     last = max(i for i, l in enumerate(lines) if l.startswith("#include"))
     return (

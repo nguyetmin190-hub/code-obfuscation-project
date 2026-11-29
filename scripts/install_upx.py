@@ -1,4 +1,4 @@
-"""Install the official, checksum-pinned UPX release into .tools (Linux x86_64)."""
+"""Cài bản UPX chính thức vào .tools trên Linux x86_64 sau khi đối chiếu mã băm đã chốt."""
 
 from pathlib import Path
 import hashlib, platform, tarfile, urllib.request, io

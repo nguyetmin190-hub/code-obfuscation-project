@@ -1,4 +1,4 @@
-"""Create offline fixtures for the DOM component test; not used in the live UI."""
+"""Tạo dữ liệu cố định cho kiểm thử DOM ngoại tuyến; không dùng trong giao diện chạy thật."""
 
 from pathlib import Path
 import csv, json, sys

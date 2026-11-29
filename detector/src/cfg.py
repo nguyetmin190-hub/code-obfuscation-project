@@ -1,4 +1,4 @@
-"""Intraprocedural CFG from decoded instructions; unresolved indirect edges explicit."""
+"""Dựng CFG trong một hàm từ các lệnh đã giải mã; báo rõ cạnh nhảy gián tiếp chưa xác định."""
 
 from pathlib import Path
 from io import BytesIO

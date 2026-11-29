@@ -60,7 +60,7 @@ const flush = async () => {
   d.querySelector("#compare-button").click();
   await flush();
   assert(d.querySelector("#comparison").textContent.includes("Flat"));
-  // Replacing one upload must update that side's result through multipart again.
+  // Khi thay tệp, kết quả của bên đó phải được tính lại qua yêu cầu tải tệp multipart.
   const inputB = d.querySelector("#compare-file-b");
   Object.defineProperty(inputB, "files", { configurable: true, value: [new w.File(["replacement"], "family04-strings")] });
   inputB.dispatchEvent(new w.Event("change"));

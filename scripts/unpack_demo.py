@@ -1,4 +1,4 @@
-"""Defensive unpacking of this project's own benign UPX samples only."""
+"""Chỉ giải nén các mẫu UPX lành tính do nhóm tạo để phục vụ phân tích."""
 
 from pathlib import Path
 import argparse, hashlib, json, shutil, subprocess, sys, tempfile
