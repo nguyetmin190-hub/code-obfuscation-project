@@ -1,53 +1,252 @@
 # Ca kiểm thử family04 — Phân loại tam giác
 
-- Tác giả: Nga.
-- Mã nguồn: src/clean/family04.c.
-- Cách nhập: ba giá trị qua stdin, cách nhau bằng khoảng trắng.
-- Mỗi đầu vào được kết thúc bằng một ký tự xuống dòng.
-- Trong bảng, \n biểu thị đúng một ký tự xuống dòng.
-- “Trống” nghĩa là không có dữ liệu in ra luồng đó.
+- **Mã nhóm mẫu:** `family04`.
+- **Người phụ trách:** Nga.
+- **Mã nguồn Clean:** `src/clean/family04.c`.
+- **Tệp dữ liệu ca thử:** `tests/cases/family04.json`.
+- **Số ca:** 18.
 
-## 1. Các ca thử và kết quả mong đợi
+## 1. Quy ước đọc ca thử
 
-| Ca | Input | Stdout mong đợi | Stderr mong đợi | Mã thoát |
-|---|---|---|---|---|
-| 01 | 3 4 5 | Ket qua: Tam giac vuong\n | Trống | 0 |
-| 02 | 1 2 3 | Ket qua: Khong phai tam giac\n | Trống | 0 |
-| 03 | 5.5 5.5 5.5 | Ket qua: Tam giac deu\n | Trống | 0 |
-| 04 | abc 4 5 | Trống | Error: Du lieu dau vao khong hop le\n | 1 |
-| 05 | 5 5 6 | Ket qua: Tam giac can\n | Trống | 0 |
-| 06 | 1 1 1.4142135623730951 | Ket qua: Tam giac vuong can\n | Trống | 0 |
-| 07 | 4 5 6 | Ket qua: Tam giac thuong\n | Trống | 0 |
-| 08 | 0 2 2 | Ket qua: Khong phai tam giac\n | Trống | 0 |
-| 09 | -1 2 2 | Ket qua: Khong phai tam giac\n | Trống | 0 |
-| 10 | nan 3 4 | Trống | Error: Canh phai la so huu han\n | 1 |
-| 11 | inf 3 4 | Trống | Error: Canh phai la so huu han\n | 1 |
-| 12 | 0.0003 0.0004 0.0006 | Ket qua: Tam giac thuong\n | Trống | 0 |
-| 13 | 300000000 400000000 500000000 | Ket qua: Tam giac vuong\n | Trống | 0 |
-| 14 | 5 3 4 | Ket qua: Tam giac vuong\n | Trống | 0 |
-| 15 | 1 1 1.9999995 | Ket qua: Khong phai tam giac\n | Trống | 0 |
+- `stdin`: dữ liệu gửi vào luồng nhập chuẩn.
+- `argv`: danh sách đối số sau tên chương trình.
+- `stdout`: nội dung mong đợi ở luồng kết quả.
+- `stderr`: nội dung mong đợi ở luồng báo lỗi.
+- `exit_code`: mã thoát mong đợi.
+- Chuỗi rỗng `""` nghĩa là không có byte nào.
+- `\n` trong chuỗi JSON nghĩa là đúng một ký tự xuống dòng.
+- `{program}` được runner thay bằng đường dẫn binary thực tế.
 
-## 2. Lưu ý về sai số
+## 2. Các ca thử
 
-Chương trình chuẩn hóa các cạnh bằng cách chia cho cạnh lớn nhất
-và sử dụng EPS = 1e-6.
+### Ca 01
 
-Ca 15 vẫn tạo thành một tam giác theo toán học, nhưng được chương trình
-xếp vào “Khong phai tam giac” vì quá gần suy biến theo ngưỡng đã công bố.
+```json
+{
+  "stdin": "3 4 5\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac vuong\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
 
-## 3. Kết quả kiểm thử thực tế
+### Ca 02
 
-- Ngày kiểm tra: 29/11/2026.
-- Môi trường: Terminal trong GitHub Codespaces.
-- Lệnh biên dịch:
-  gcc -O0 -g src/clean/family04.c -o bin/test/family04
-- Đã đối chiếu stdout, stderr và mã thoát bằng script Python.
-- Kết quả: 15/15 ca PASS.
+```json
+{
+  "stdin": "1 2 3\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai tam giac\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
 
-## Kết quả bản tích hợp Linux
+### Ca 03
 
-- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
-- 18/18 ca trong tests/cases/family04.json đạt trên từng dạng Clean, Strings, Flat và UPX.
-- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
-- Log stdout, stderr và mã thoát: evidence/clean/family04.json và các thư mục biến thể tương ứng.
-- Phiên bản compiler và commit build: evidence/build.json.
+```json
+{
+  "stdin": "5.5 5.5 5.5\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac deu\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 04
+
+```json
+{
+  "stdin": "5 5 6\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac can\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 05
+
+```json
+{
+  "stdin": "1 1 1.4142135623730951\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac vuong can\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 06
+
+```json
+{
+  "stdin": "4 5 6\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac thuong\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 07
+
+```json
+{
+  "stdin": "0 2 2\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai tam giac\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 08
+
+```json
+{
+  "stdin": "-1 2 2\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai tam giac\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 09
+
+```json
+{
+  "stdin": "0.0003 0.0004 0.0006\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac thuong\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 10
+
+```json
+{
+  "stdin": "300000000 400000000 500000000\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac vuong\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 11
+
+```json
+{
+  "stdin": "5 3 4\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac vuong\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 12
+
+```json
+{
+  "stdin": "1 1 1.9999995\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai tam giac\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 13
+
+```json
+{
+  "stdin": "3e-200 4e-200 5e-200\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac vuong\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 14
+
+```json
+{
+  "stdin": "3e200 4e200 5e200\n",
+  "argv": [],
+  "stdout": "Ket qua: Tam giac vuong\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 15
+
+```json
+{
+  "stdin": "abc 4 5\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Du lieu dau vao khong hop le\n",
+  "exit_code": 1
+}
+```
+
+### Ca 16
+
+```json
+{
+  "stdin": "nan 3 4\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Canh phai la so huu han\n",
+  "exit_code": 1
+}
+```
+
+### Ca 17
+
+```json
+{
+  "stdin": "inf 3 4\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Canh phai la so huu han\n",
+  "exit_code": 1
+}
+```
+
+### Ca 18
+
+```json
+{
+  "stdin": "3 4\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Du lieu dau vao khong hop le\n",
+  "exit_code": 1
+}
+```
+
+## 3. Chạy tự động
+
+```bash
+.venv/bin/python tests/run_cases.py --binary bin/clean/family04 --family family04
+```
+
+## 4. Kết quả đã thực hiện
+
+- **Hệ điều hành:** Linux x86_64.
+- **Trình biên dịch:** GCC 14.2.0.
+- **Clean:** 18/18 ca đạt.
+- **Strings:** 18/18 ca đạt.
+- **Flat:** 18/18 ca đạt.
+- **UPX:** 18/18 ca đạt.
+- **Bằng chứng:** `evidence/clean/family04.json` và các thư mục biến thể tương ứng.

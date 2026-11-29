@@ -1,64 +1,348 @@
 # Ca kiểm thử family01 — Kiểm tra số nguyên tố
 
-- Người phụ trách: Bách.
-- Mã nguồn: `src/clean/family01.c`.
-- Truyền input qua stdin. Thêm một ký tự xuống dòng trừ ca 15 và 24.
-- Ký hiệu ␠ là một dấu cách thật. Trống nghĩa là không in byte nào.
-- P: stdout `Ket qua: So nguyen to\n`, stderr trống, mã thoát 0.
-- N: stdout `Ket qua: Khong phai so nguyen to\n`, stderr trống, mã thoát 0.
-- E: stdout trống, stderr `Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n`, mã thoát 1.
+- **Mã nhóm mẫu:** `family01`.
+- **Người phụ trách:** Bách.
+- **Mã nguồn Clean:** `src/clean/family01.c`.
+- **Tệp dữ liệu ca thử:** `tests/cases/family01.json`.
+- **Số ca:** 26.
 
-| Ca | Input | Kết quả mong đợi |
-|---|---|---|
-| 01 | 0 | N |
-| 02 | 1 | N |
-| 03 | 2 | P |
-| 04 | 3 | P |
-| 05 | 4 | N |
-| 06 | 9 | N |
-| 07 | 25 | N |
-| 08 | 49 | N |
-| 09 | 97 | P |
-| 10 | 9973 | P |
-| 11 | 999999937 | P |
-| 12 | 1000000000 | N |
-| 13 | ␠␠17␠␠ | P |
-| 14 | +17 | P |
-| 15 | 17 (EOF, không xuống dòng) | P |
-| 16 | 00017 | P |
-| 17 | -1 | E |
-| 18 | 1000000001 | E |
-| 19 | abc | E |
-| 20 | 1.5 | E |
-| 21 | 17abc | E |
-| 22 | 17 19 | E |
-| 23 | 999999999999999999999999999 | E |
-| 24 | EOF ngay lập tức | E |
-| 25 | ␠␠␠ | E |
-| 26 | 17 + 126 dấu cách + abc | E |
+## 1. Quy ước đọc ca thử
 
-## Lệnh biên dịch
+- `stdin`: dữ liệu gửi vào luồng nhập chuẩn.
+- `argv`: danh sách đối số sau tên chương trình.
+- `stdout`: nội dung mong đợi ở luồng kết quả.
+- `stderr`: nội dung mong đợi ở luồng báo lỗi.
+- `exit_code`: mã thoát mong đợi.
+- Chuỗi rỗng `""` nghĩa là không có byte nào.
+- `\n` trong chuỗi JSON nghĩa là đúng một ký tự xuống dòng.
+- `{program}` được runner thay bằng đường dẫn binary thực tế.
 
-```bash
-mkdir -p bin/test
-gcc -O0 -g -Wall -Wextra -Wpedantic src/clean/family01.c -o bin/test/family01
-printf '17\n' | ./bin/test/family01
+## 2. Các ca thử
+
+### Ca 01
+
+```json
+{
+  "stdin": "0\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai so nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
 ```
 
-## Kiểm thử đã thực hiện
+### Ca 02
 
-- Ngày: 29/11/2026.
-- Môi trường: macOS ARM64, Apple Clang 17.0.0.
-- 26/26 ca đạt khi so stdout, stderr và mã thoát.
-- 1101/1101 giá trị đối chiếu với sàng Eratosthenes đạt: toàn bộ 0..1000 và 100 giá trị chọn bằng random.Random(42).sample(range(1001,100001),100).
-- 26/26 ca chạy với -fsanitize=undefined đạt.
-- Build -Wall -Wextra -Wpedantic không có cảnh báo.
-- Phần trên ghi lần kiểm thử ban đầu trên macOS. Kết quả bản tích hợp Linux/GCC được ghi bên dưới.
+```json
+{
+  "stdin": "1\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai so nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
 
-## Kết quả bản tích hợp Linux
+### Ca 03
 
-- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
-- 26/26 ca trong tests/cases/family01.json đạt trên từng dạng Clean, Strings, Flat và UPX.
-- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
-- Log stdout, stderr và mã thoát: evidence/clean/family01.json và các thư mục biến thể tương ứng.
-- Phiên bản compiler và commit build: evidence/build.json.
+```json
+{
+  "stdin": "2\n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 04
+
+```json
+{
+  "stdin": "3\n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 05
+
+```json
+{
+  "stdin": "4\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai so nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 06
+
+```json
+{
+  "stdin": "9\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai so nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 07
+
+```json
+{
+  "stdin": "25\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai so nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 08
+
+```json
+{
+  "stdin": "49\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai so nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 09
+
+```json
+{
+  "stdin": "97\n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 10
+
+```json
+{
+  "stdin": "9973\n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 11
+
+```json
+{
+  "stdin": "999999937\n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 12
+
+```json
+{
+  "stdin": "1000000000\n",
+  "argv": [],
+  "stdout": "Ket qua: Khong phai so nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 13
+
+```json
+{
+  "stdin": "  17  \n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 14
+
+```json
+{
+  "stdin": "+17\n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 15
+
+```json
+{
+  "stdin": "17",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 16
+
+```json
+{
+  "stdin": "00017\n",
+  "argv": [],
+  "stdout": "Ket qua: So nguyen to\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 17
+
+```json
+{
+  "stdin": "-1\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 18
+
+```json
+{
+  "stdin": "1000000001\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 19
+
+```json
+{
+  "stdin": "abc\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 20
+
+```json
+{
+  "stdin": "1.5\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 21
+
+```json
+{
+  "stdin": "17abc\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 22
+
+```json
+{
+  "stdin": "17 19\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 23
+
+```json
+{
+  "stdin": "999999999999999999999999999\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 24
+
+```json
+{
+  "stdin": "",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 25
+
+```json
+{
+  "stdin": "   \n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+### Ca 26
+
+```json
+{
+  "stdin": "17                                                                                                                              abc\n",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+  "exit_code": 1
+}
+```
+
+## 3. Chạy tự động
+
+```bash
+.venv/bin/python tests/run_cases.py --binary bin/clean/family01 --family family01
+```
+
+## 4. Kết quả đã thực hiện
+
+- **Hệ điều hành:** Linux x86_64.
+- **Trình biên dịch:** GCC 14.2.0.
+- **Clean:** 26/26 ca đạt.
+- **Strings:** 26/26 ca đạt.
+- **Flat:** 26/26 ca đạt.
+- **UPX:** 26/26 ca đạt.
+- **Bằng chứng:** `evidence/clean/family01.json` và các thư mục biến thể tương ứng.

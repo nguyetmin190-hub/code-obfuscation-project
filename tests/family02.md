@@ -1,154 +1,536 @@
-# Family02 — Clean Test Cases
+# Ca kiểm thử family02 — Thống kê danh sách số nguyên
 
-## Thông tin chung
+- **Mã nhóm mẫu:** `family02`.
+- **Người phụ trách:** Thư.
+- **Mã nguồn Clean:** `src/clean/family02.c`.
+- **Tệp dữ liệu ca thử:** `tests/cases/family02.json`.
+- **Số ca:** 14.
 
-- **Chương trình:** Tính tổng và phân loại số nguyên.
-- **File nguồn:** `src/clean/family02.c`
-- **Cách truyền đầu vào:** Đối số dòng lệnh (argv).
-- **Giới hạn:** Từ 1 đến 100 số nguyên; mỗi số nằm trong khoảng `[-1000000, 1000000]`.
-- **Quy ước:** `Exit code = 0` khi chạy thành công; `Exit code = 2` khi đầu vào hoặc cách gọi không hợp lệ.
+## 1. Quy ước đọc ca thử
 
-## Case 1 — Hỗn hợp số dương, âm và số 0
+- `stdin`: dữ liệu gửi vào luồng nhập chuẩn.
+- `argv`: danh sách đối số sau tên chương trình.
+- `stdout`: nội dung mong đợi ở luồng kết quả.
+- `stderr`: nội dung mong đợi ở luồng báo lỗi.
+- `exit_code`: mã thoát mong đợi.
+- Chuỗi rỗng `""` nghĩa là không có byte nào.
+- `\n` trong chuỗi JSON nghĩa là đúng một ký tự xuống dòng.
+- `{program}` được runner thay bằng đường dẫn binary thực tế.
 
-**Input**
+## 2. Các ca thử
+
+### Ca 01
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "5",
+    "-2",
+    "0",
+    "7"
+  ],
+  "stdout": "count=4 sum=10 positive=2 negative=1 zero=1\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 02
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "8"
+  ],
+  "stdout": "count=1 sum=8 positive=1 negative=0 zero=0\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 03
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "0",
+    "0",
+    "0"
+  ],
+  "stdout": "count=3 sum=0 positive=0 negative=0 zero=3\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 04
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "1000000",
+    "-1000000"
+  ],
+  "stdout": "count=2 sum=0 positive=1 negative=1 zero=0\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 05
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000",
+    "1000000"
+  ],
+  "stdout": "count=100 sum=100000000 positive=100 negative=0 zero=0\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 06
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000",
+    "-1000000"
+  ],
+  "stdout": "count=100 sum=-100000000 positive=0 negative=100 zero=0\n",
+  "stderr": "",
+  "exit_code": 0
+}
+```
+
+### Ca 07
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "1000001",
+    "2"
+  ],
+  "stdout": "invalid\n",
+  "stderr": "",
+  "exit_code": 2
+}
+```
+
+### Ca 08
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "abc",
+    "2"
+  ],
+  "stdout": "invalid\n",
+  "stderr": "",
+  "exit_code": 2
+}
+```
+
+### Ca 09
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "-1000001"
+  ],
+  "stdout": "invalid\n",
+  "stderr": "",
+  "exit_code": 2
+}
+```
+
+### Ca 10
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "12x"
+  ],
+  "stdout": "invalid\n",
+  "stderr": "",
+  "exit_code": 2
+}
+```
+
+### Ca 11
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    ""
+  ],
+  "stdout": "invalid\n",
+  "stderr": "",
+  "exit_code": 2
+}
+```
+
+### Ca 12
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "99999999999999999999999999999999999999999999999999"
+  ],
+  "stdout": "invalid\n",
+  "stderr": "",
+  "exit_code": 2
+}
+```
+
+### Ca 13
+
+```json
+{
+  "stdin": "",
+  "argv": [],
+  "stdout": "",
+  "stderr": "Usage: {program} <integer1> [integer2 ...]\n",
+  "exit_code": 2
+}
+```
+
+### Ca 14
+
+```json
+{
+  "stdin": "",
+  "argv": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "stdout": "",
+  "stderr": "Usage: {program} <integer1> [integer2 ...]\n",
+  "exit_code": 2
+}
+```
+
+## 3. Chạy tự động
+
 ```bash
-./bin/test/family02 5 -2 0 7
+.venv/bin/python tests/run_cases.py --binary bin/clean/family02 --family family02
 ```
 
-**Stdout**
-```text
-count=4 sum=10 positive=2 negative=1 zero=1
-```
+## 4. Kết quả đã thực hiện
 
-**Stderr**
-```text
-(rỗng)
-```
-
-**Exit code:** `0`
-
-## Case 2 — Chỉ một số dương
-
-**Input**
-```bash
-./bin/test/family02 8
-```
-
-**Stdout**
-```text
-count=1 sum=8 positive=1 negative=0 zero=0
-```
-
-**Stderr**
-```text
-(rỗng)
-```
-
-**Exit code:** `0`
-
-## Case 3 — Tất cả số đều bằng 0
-
-**Input**
-```bash
-./bin/test/family02 0 0 0
-```
-
-**Stdout**
-```text
-count=3 sum=0 positive=0 negative=0 zero=3
-```
-
-**Stderr**
-```text
-(rỗng)
-```
-
-**Exit code:** `0`
-
-## Case 4 — Giá trị biên hợp lệ
-
-**Input**
-```bash
-./bin/test/family02 1000000 -1000000
-```
-
-**Stdout**
-```text
-count=2 sum=0 positive=1 negative=1 zero=0
-```
-
-**Stderr**
-```text
-(rỗng)
-```
-
-**Exit code:** `0`
-
-## Case 5 — Giá trị vượt giới hạn
-
-**Input**
-```bash
-./bin/test/family02 1000001 2
-```
-
-**Stdout**
-```text
-invalid
-```
-
-**Stderr**
-```text
-(rỗng)
-```
-
-**Exit code:** `2`
-
-## Case 6 — Chuỗi không phải số nguyên
-
-**Input**
-```bash
-./bin/test/family02 abc 2
-```
-
-**Stdout**
-```text
-invalid
-```
-
-**Stderr**
-```text
-(rỗng)
-```
-
-**Exit code:** `2`
-
-## Case 7 — Không truyền đối số
-
-**Input**
-```bash
-./bin/test/family02
-```
-
-**Stdout**
-```text
-(rỗng)
-```
-
-**Stderr**
-```text
-Usage: ./bin/test/family02 <integer1> [integer2 ...]
-```
-
-**Exit code:** `2`
-
-## Tiêu chí đạt
-
-Một ca thử đạt khi nội dung `Stdout`, nội dung `Stderr` và `Exit code` thực tế khớp với kết quả mong đợi. Không tính ca thử là đạt chỉ vì chương trình không bị dừng đột ngột.
-
-## Kết quả bản tích hợp Linux
-
-- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
-- 14/14 ca trong tests/cases/family02.json đạt trên từng dạng Clean, Strings, Flat và UPX.
-- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
-- Log stdout, stderr và mã thoát: evidence/clean/family02.json và các thư mục biến thể tương ứng.
-- Phiên bản compiler và commit build: evidence/build.json.
+- **Hệ điều hành:** Linux x86_64.
+- **Trình biên dịch:** GCC 14.2.0.
+- **Clean:** 14/14 ca đạt.
+- **Strings:** 14/14 ca đạt.
+- **Flat:** 14/14 ca đạt.
+- **UPX:** 14/14 ca đạt.
+- **Bằng chứng:** `evidence/clean/family02.json` và các thư mục biến thể tương ứng.

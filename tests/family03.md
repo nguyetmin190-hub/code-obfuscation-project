@@ -1,96 +1,228 @@
-# Test cases - family03 (GCD)
+# Ca kiểm thử family03 — Tính ước chung lớn nhất
 
-## Input specification
-- Input method: standard input (stdin).
-- Input: exactly two non-negative decimal integers, separated by whitespace.
-- Valid domain: `0 <= a, b <= LLONG_MAX`, but `(0, 0)` is rejected because its GCD is undefined in this program.
-- Negative values, missing values, non-integer input, extra tokens, and values outside the `long long` range are invalid.
-- Successful exit code: `0`.
-- Invalid input exit code: `1`.
-- The prompt and result are written to stdout. Error messages are written to stderr.
+- **Mã nhóm mẫu:** `family03`.
+- **Người phụ trách:** Minh.
+- **Mã nguồn Clean:** `src/clean/family03.c`.
+- **Tệp dữ liệu ca thử:** `tests/cases/family03.json`.
+- **Số ca:** 16.
 
-## Case 1 - Normal input
-**Input**
-```text
-48 18
+## 1. Quy ước đọc ca thử
+
+- `stdin`: dữ liệu gửi vào luồng nhập chuẩn.
+- `argv`: danh sách đối số sau tên chương trình.
+- `stdout`: nội dung mong đợi ở luồng kết quả.
+- `stderr`: nội dung mong đợi ở luồng báo lỗi.
+- `exit_code`: mã thoát mong đợi.
+- Chuỗi rỗng `""` nghĩa là không có byte nào.
+- `\n` trong chuỗi JSON nghĩa là đúng một ký tự xuống dòng.
+- `{program}` được runner thay bằng đường dẫn binary thực tế.
+
+## 2. Các ca thử
+
+### Ca 01
+
+```json
+{
+  "stdin": "48 18\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\nCalculating the greatest common divisor...\nGCD = 6\nCalculation completed successfully.\n",
+  "stderr": "",
+  "exit_code": 0
+}
 ```
 
-**Expected stdout**
-```text
-Enter two non-negative integers:
-Calculating the greatest common divisor...
-GCD = 6
-Calculation completed successfully.
+### Ca 02
+
+```json
+{
+  "stdin": "0 15\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\nCalculating the greatest common divisor...\nGCD = 15\nCalculation completed successfully.\n",
+  "stderr": "",
+  "exit_code": 0
+}
 ```
 
-**Expected stderr**
-```text
-(empty)
+### Ca 03
+
+```json
+{
+  "stdin": "15 0\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\nCalculating the greatest common divisor...\nGCD = 15\nCalculation completed successfully.\n",
+  "stderr": "",
+  "exit_code": 0
+}
 ```
 
-**Exit code:** `0`
+### Ca 04
 
-## Case 2 - Boundary input
-**Input**
-```text
-0 15
+```json
+{
+  "stdin": "7 13\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\nCalculating the greatest common divisor...\nGCD = 1\nCalculation completed successfully.\n",
+  "stderr": "",
+  "exit_code": 0
+}
 ```
 
-**Expected stdout**
-```text
-Enter two non-negative integers:
-Calculating the greatest common divisor...
-GCD = 15
-Calculation completed successfully.
+### Ca 05
+
+```json
+{
+  "stdin": "9223372036854775807 1\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\nCalculating the greatest common divisor...\nGCD = 1\nCalculation completed successfully.\n",
+  "stderr": "",
+  "exit_code": 0
+}
 ```
 
-**Expected stderr**
-```text
-(empty)
+### Ca 06
+
+```json
+{
+  "stdin": "24 24\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\nCalculating the greatest common divisor...\nGCD = 24\nCalculation completed successfully.\n",
+  "stderr": "",
+  "exit_code": 0
+}
 ```
 
-**Exit code:** `0`
+### Ca 07
 
-## Case 3 - Invalid input (negative integer)
-**Input**
-```text
--8 12
+```json
+{
+  "stdin": "-8 12\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: negative integers are not allowed.\n",
+  "exit_code": 1
+}
 ```
 
-**Expected stdout**
-```text
-Enter two non-negative integers:
+### Ca 08
+
+```json
+{
+  "stdin": "0 0\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: GCD of 0 and 0 is undefined.\n",
+  "exit_code": 1
+}
 ```
 
-**Expected stderr**
-```text
-Error: negative integers are not allowed.
+### Ca 09
+
+```json
+{
+  "stdin": "",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: no input was provided.\n",
+  "exit_code": 1
+}
 ```
 
-**Exit code:** `1`
+### Ca 10
 
-## Additional recommended case - GCD(0, 0)
-**Input**
-```text
-0 0
+```json
+{
+  "stdin": "abc 4\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: invalid first integer.\n",
+  "exit_code": 1
+}
 ```
 
-**Expected stdout**
-```text
-Enter two non-negative integers:
+### Ca 11
+
+```json
+{
+  "stdin": "1\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: second integer is missing.\n",
+  "exit_code": 1
+}
 ```
 
-**Expected stderr**
-```text
-Error: GCD of 0 and 0 is undefined.
+### Ca 12
+
+```json
+{
+  "stdin": "12+18\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: integers must be separated by whitespace.\n",
+  "exit_code": 1
+}
 ```
 
-**Exit code:** `1`
+### Ca 13
 
-## Kết quả bản tích hợp Linux
+```json
+{
+  "stdin": "1 2 3\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: input must contain exactly two integers.\n",
+  "exit_code": 1
+}
+```
 
-- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
-- 16/16 ca trong tests/cases/family03.json đạt trên từng dạng Clean, Strings, Flat và UPX.
-- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
-- Log stdout, stderr và mã thoát: evidence/clean/family03.json và các thư mục biến thể tương ứng.
-- Phiên bản compiler và commit build: evidence/build.json.
+### Ca 14
+
+```json
+{
+  "stdin": "1 abc\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: invalid second integer.\n",
+  "exit_code": 1
+}
+```
+
+### Ca 15
+
+```json
+{
+  "stdin": "1 999999999999999999999999999999\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: second integer is out of range.\n",
+  "exit_code": 1
+}
+```
+
+### Ca 16
+
+```json
+{
+  "stdin": "1 2                                                                                                                                                                                                                                                            abc\n",
+  "argv": [],
+  "stdout": "Enter two non-negative integers:\n",
+  "stderr": "Error: input line is too long.\n",
+  "exit_code": 1
+}
+```
+
+## 3. Chạy tự động
+
+```bash
+.venv/bin/python tests/run_cases.py --binary bin/clean/family03 --family family03
+```
+
+## 4. Kết quả đã thực hiện
+
+- **Hệ điều hành:** Linux x86_64.
+- **Trình biên dịch:** GCC 14.2.0.
+- **Clean:** 16/16 ca đạt.
+- **Strings:** 16/16 ca đạt.
+- **Flat:** 16/16 ca đạt.
+- **UPX:** 16/16 ca đạt.
+- **Bằng chứng:** `evidence/clean/family03.json` và các thư mục biến thể tương ứng.

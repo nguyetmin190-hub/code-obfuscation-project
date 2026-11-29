@@ -1,94 +1,72 @@
-# Hồ sơ family01 — Kiểm tra số nguyên tố
+# family01 — Kiểm tra số nguyên tố
 
-- Người phụ trách: Bách.
-- Mã nguồn: src/clean/family01.c.
-- Ca kiểm thử: tests/family01.md.
-- Cấu hình bộ chính: gcc -O0 -g. Không cần -lm hoặc -static.
+- **Mã nhóm mẫu:** `family01`.
+- **Người phụ trách:** Bách.
+- **Mã nguồn Clean:** `src/clean/family01.c`.
+- **Ca kiểm thử tự động:** `tests/cases/family01.json`.
+- **Mô tả ca kiểm thử:** `tests/family01.md`.
 
 ## 1. Chức năng
 
-Nhận số nguyên n và xác định n có phải số nguyên tố hay không.
+Kiểm tra số nguyên tố.
 
-Số nguyên tố là số nguyên từ 2 trở lên, chỉ có hai ước dương là 1 và chính nó.
+## 2. Cách nhập và miền giá trị
 
-0 và 1 là đầu vào hợp lệ nhưng không phải số nguyên tố.
+Một số nguyên trên dòng đầu của stdin.
 
-## 2. Đầu vào
+- Nhận số nguyên thập phân từ 0 đến 1000000000.
+- Cho phép dấu cộng và khoảng trắng ở đầu hoặc cuối dòng.
+- 0 và 1 là dữ liệu hợp lệ nhưng không phải số nguyên tố.
+- Chỉ xử lý dòng đầu. Nội dung các dòng sau không được dùng.
+- Từ chối số âm, số thập phân, chữ, ký tự thừa và dòng quá dài.
 
-Nhập qua stdin, không dùng argv.
+## 3. Kết quả và lỗi
 
-Dòng đầu chứa đúng một số nguyên hệ thập phân trong khoảng 0 đến 1000000000.
+- **Khi xử lý thành công:** Ket qua: So nguyen to\n hoặc Ket qua: Khong phai so nguyen to\n
+- **Khi có lỗi:** Thông báo lỗi ở stderr, stdout trống.
+- **Mã thoát thành công:** `0`.
+- **Mã thoát khi đầu vào lỗi:** `1`.
 
-Chấp nhận dấu cộng, số 0 ở đầu và khoảng trắng trước hoặc sau số.
+Thông báo trong khối code được giữ đúng như chương trình đang in. Ký hiệu `\n` biểu thị một ký tự xuống dòng.
 
-Dòng cuối có thể kết thúc bằng EOF nếu bộ đệm đã đọc hết dòng.
+## 4. Trình tự xử lý
 
-Chỉ xử lý dòng đầu. Nội dung các dòng sau không được sử dụng.
+- read_number đọc dòng, chuyển số bằng strtoll và kiểm tra đầu vào.
+- is_prime xử lý riêng n < 2, n = 2 và số chẵn.
+- Với số lẻ, thử các ước lẻ đến căn bậc hai bằng điều kiện divisor <= n / divisor.
 
-Bộ đệm có 128 byte. Dòng bị cắt trước khi đọc hết sẽ bị từ chối.
+## 5. Biên dịch và chạy thử
 
-Số âm, số vượt giới hạn, số thập phân, chữ, hai số trên cùng dòng, dòng trống và tràn kiểu long long đều bị từ chối.
+Chạy trong Terminal của máy Linux x86_64, tại thư mục gốc repository.
 
-## 3. Đầu ra
-
-Số nguyên tố: stdout là Ket qua: So nguyen to\n.
-
-Số hợp lệ không nguyên tố: stdout là Ket qua: Khong phai so nguyen to\n.
-
-Hai trường hợp này có stderr trống và mã thoát 0.
-
-Đầu vào lỗi: stdout trống, stderr là Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n, mã thoát 1.
-
-Ký hiệu \n ở trên là đúng một ký tự xuống dòng.
-
-Không có lời nhắc nhập trước kết quả.
-
-## 4. Cách xử lý
-
-read_number dùng fgets và strtoll để đọc số.
-
-Hàm kiểm tra dòng bị cắt, lỗi ERANGE, ký tự thừa và phạm vi giá trị.
-
-is_prime xử lý riêng n < 2, n = 2 và số chẵn.
-
-Với số lẻ, thử ước lẻ từ 3 đến căn bậc hai của n.
-
-Điều kiện divisor <= n / divisor tránh phép nhân có thể tràn.
-
-Tìm được một ước thì trả về 0. Không tìm được ước thì trả về 1.
-
-Thời gian O(sqrt(n)), bộ nhớ phụ O(1).
-
-## 5. Dùng cho đồ án
-
-Các chuỗi kết quả và lỗi dùng cho biến thể Strings.
-
-Các nhánh và vòng lặp trong is_prime dùng cho Flat và minh họa CFG.
-
-Bản Clean là chương trình lành tính, chưa có UPX, XOR hay dispatcher.
-
-Giữ nguyên nhập, xuất và mã thoát khi tạo biến thể.
-
-## 6. Build trong Codespace
-
+```bash
 mkdir -p bin/test
 gcc -O0 -g -Wall -Wextra -Wpedantic src/clean/family01.c -o bin/test/family01
 printf '17\n' | ./bin/test/family01
+```
 
--O0 tắt phần lớn tối ưu hóa. -g thêm thông tin gỡ lỗi.
+- `-O0`: tắt phần lớn tối ưu hóa.
+- `-g`: thêm thông tin gỡ lỗi.
+- `-o`: chỉ định đường dẫn chương trình đầu ra.
 
--Wall -Wextra -Wpedantic bật cảnh báo khi kiểm tra.
+## 6. Kiểm thử bản tích hợp
 
-## 7. Trạng thái
+- **Số ca:** 26.
+- **Kết quả đã chạy:** 26/26 ca đạt trên từng biến thể Clean, Strings, Flat và UPX.
+- **Hệ điều hành:** Linux x86_64.
+- **Trình biên dịch:** GCC 14.2.0.
+- **Bằng chứng:** `evidence/clean/family01.json` và log cùng tên trong các thư mục biến thể.
+- **Cấu hình build:** `evidence/build.json`.
 
-Kết quả và môi trường kiểm thử thực tế ghi trong tests/family01.md.
+Chạy lại ca thử trên một binary:
 
-Không nộp binary chạy thử trong bộ ba tệp nguồn.
+```bash
+.venv/bin/python tests/run_cases.py --binary bin/clean/family01 --family family01
+```
 
-## Kết quả bản tích hợp Linux
+## 7. Phần dùng trong đồ án
 
-- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
-- 26/26 ca trong tests/cases/family01.json đạt trên từng dạng Clean, Strings, Flat và UPX.
-- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
-- Log stdout, stderr và mã thoát: evidence/clean/family01.json và các thư mục biến thể tương ứng.
-- Phiên bản compiler và commit build: evidence/build.json.
+- **Flat:** biến đổi `is_prime` thành các trạng thái và bộ điều phối.
+- **Strings:** che các chuỗi thông báo rồi khôi phục trước khi sử dụng.
+- **UPX:** đóng gói binary Clean sau khi build.
+- **Đối chứng:** dùng cùng bộ ca JSON để so stdout, stderr và mã thoát giữa các biến thể.

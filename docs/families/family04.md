@@ -1,104 +1,73 @@
-# Hồ sơ chương trình family04
+# family04 — Phân loại tam giác
 
-- Tác giả: Nga.
-- Mã family: family04.
-- Đề tài: Phân loại tam giác theo độ dài ba cạnh.
-- Mã nguồn: src/clean/family04.c.
-- Ca kiểm thử: tests/family04.md.
-- Nhập dữ liệu: stdin.
-- Cấu hình biên dịch bộ chính: -O0 -g.
+- **Mã nhóm mẫu:** `family04`.
+- **Người phụ trách:** Nga.
+- **Mã nguồn Clean:** `src/clean/family04.c`.
+- **Ca kiểm thử tự động:** `tests/cases/family04.json`.
+- **Mô tả ca kiểm thử:** `tests/family04.md`.
 
 ## 1. Chức năng
 
-Chương trình đọc ba giá trị a, b, c, sắp xếp tăng dần
-và phân loại thành một trong sáu kết quả:
+Phân loại tam giác.
 
-- Khong phai tam giac
-- Tam giac deu
-- Tam giac vuong can
-- Tam giac vuong
-- Tam giac can
-- Tam giac thuong
+## 2. Cách nhập và miền giá trị
 
-Các thông báo trong chương trình dùng tiếng Việt không dấu.
+Ba số thực a, b, c qua stdin, cách nhau bằng khoảng trắng hoặc xuống dòng.
 
-## 2. Đầu vào và xử lý lỗi
+- Các giá trị phải biểu diễn được bằng double và là số hữu hạn.
+- Đọc ba giá trị đầu tiên. Không kiểm tra phần nhập còn lại.
+- Cạnh không dương được xử lý thành kết luận không phải tam giác.
+- Sau khi sắp xếp p <= q <= r, chuẩn hóa x = p/r và y = q/r.
+- Dùng EPS = 1e-6 trên các giá trị đã chuẩn hóa.
+- Trường hợp x <= (1-y)+EPS được xếp là không phải tam giác, kể cả tam giác quá gần suy biến theo ngưỡng.
 
-Đầu vào là ba giá trị biểu diễn được bằng kiểu double,
-cách nhau bằng khoảng trắng hoặc xuống dòng.
+## 3. Kết quả và lỗi
 
-Chương trình đọc ba giá trị đầu tiên bằng scanf.
-Bản hiện tại không kiểm tra nội dung còn thừa sau ba giá trị.
+- **Khi xử lý thành công:** Ket qua: Tam giac vuong\n cho ví dụ. Kết luận Khong phai tam giac cũng là xử lý thành công.
+- **Khi có lỗi:** Sai định dạng hoặc có NaN/vô cực: stdout trống và thông báo lỗi ở stderr.
+- **Mã thoát thành công:** `0`.
+- **Mã thoát khi đầu vào lỗi:** `1`.
 
-Nếu không đọc đủ ba giá trị:
-- stdout trống.
-- stderr: Error: Du lieu dau vao khong hop le\n
-- Mã thoát: 1.
+Thông báo trong khối code được giữ đúng như chương trình đang in. Ký hiệu `\n` biểu thị một ký tự xuống dòng.
 
-Nếu có NaN hoặc vô cực:
-- stdout trống.
-- stderr: Error: Canh phai la so huu han\n
-- Mã thoát: 1.
+## 4. Trình tự xử lý
 
-Nếu có cạnh bằng 0 hoặc âm:
-- stdout: Ket qua: Khong phai tam giac\n
-- stderr trống.
-- Mã thoát: 0.
+- sort_sides sắp xếp ba cạnh tăng dần.
+- classify_triangle kiểm tra tính hợp lệ rồi phân loại đều, vuông cân, vuông, cân hoặc thường.
+- is_equal so chênh lệch tuyệt đối với EPS.
 
-Mã thoát 0 ở trường hợp cuối nghĩa là chương trình đã xử lý
-thành công và kết luận ba cạnh không tạo thành tam giác.
+## 5. Biên dịch và chạy thử
 
-## 3. Quy ước so sánh số thực
+Chạy trong Terminal của máy Linux x86_64, tại thư mục gốc repository.
 
-EPS = 1e-6.
+```bash
+mkdir -p bin/test
+gcc -O0 -g -Wall -Wextra -Wpedantic src/clean/family04.c -o bin/test/family04
+printf '3 4 5\n' | ./bin/test/family04
+```
 
-Sau khi sắp xếp các cạnh thành p <= q <= r và kiểm tra p > 0,
-chương trình chuẩn hóa:
+- `-O0`: tắt phần lớn tối ưu hóa.
+- `-g`: thêm thông tin gỡ lỗi.
+- `-o`: chỉ định đường dẫn chương trình đầu ra.
 
-- x = p / r
-- y = q / r
-- Cạnh lớn nhất trở thành 1.
+## 6. Kiểm thử bản tích hợp
 
-Các phép kiểm tra dùng các giá trị đã chuẩn hóa.
+- **Số ca:** 18.
+- **Kết quả đã chạy:** 18/18 ca đạt trên từng biến thể Clean, Strings, Flat và UPX.
+- **Hệ điều hành:** Linux x86_64.
+- **Trình biên dịch:** GCC 14.2.0.
+- **Bằng chứng:** `evidence/clean/family04.json` và log cùng tên trong các thư mục biến thể.
+- **Cấu hình build:** `evidence/build.json`.
 
-Chương trình loại trường hợp x <= (1 - y) + EPS.
-Vì vậy, kết quả “Khong phai tam giac” bao gồm cả trường hợp
-suy biến và trường hợp quá gần suy biến trong ngưỡng này.
+Chạy lại ca thử trên một binary:
 
-Hai giá trị chuẩn hóa được xem là bằng nhau nếu chênh lệch
-tuyệt đối không vượt EPS.
+```bash
+.venv/bin/python tests/run_cases.py --binary bin/clean/family04 --family family04
+```
 
-Đây là phân loại gần đúng theo sai số đã công bố,
-không phải kiểm tra hình học chính xác tuyệt đối.
+## 7. Phần dùng trong đồ án
 
-## 4. Đầu ra bình thường
-
-stdout: Ket qua: <Loai_tam_giac>\n
-stderr: trống.
-Mã thoát: 0.
-
-## 5. Cấu trúc phục vụ đồ án
-
-- sort_sides: hai vòng lặp for và điều kiện đổi chỗ.
-- classify_triangle: các nhánh kiểm tra và phân loại.
-- is_equal: phép so sánh có điều kiện.
-- Các chuỗi kết quả và báo lỗi phục vụ nghiên cứu che chuỗi.
-
-Nguồn này là chương trình lành tính, chưa áp dụng UPX,
-che chuỗi hoặc làm phẳng luồng điều khiển.
-
-## 6. Trạng thái kiểm thử trong Codespace
-- Đã biên dịch thành công bằng:
-  gcc -O0 -g src/clean/family04.c -o bin/test/family04
-- Đã chạy 15 ca trong tests/family04.md.
-- Đã đối chiếu stdout, stderr và mã thoát.
-- Kết quả: 15/15 ca PASS.
-- Ngày kiểm tra: 29/11/2026.
-
-## Kết quả bản tích hợp Linux
-
-- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
-- 18/18 ca trong tests/cases/family04.json đạt trên từng dạng Clean, Strings, Flat và UPX.
-- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
-- Log stdout, stderr và mã thoát: evidence/clean/family04.json và các thư mục biến thể tương ứng.
-- Phiên bản compiler và commit build: evidence/build.json.
+- **Flat:** biến đổi `sort_sides` thành các trạng thái và bộ điều phối.
+- **Strings:** che các chuỗi thông báo rồi khôi phục trước khi sử dụng.
+- **UPX:** đóng gói binary Clean sau khi build.
+- **Đối chứng:** dùng cùng bộ ca JSON để so stdout, stderr và mã thoát giữa các biến thể.
