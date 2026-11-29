@@ -94,3 +94,11 @@ che chuỗi hoặc làm phẳng luồng điều khiển.
 - Đã đối chiếu stdout, stderr và mã thoát.
 - Kết quả: 15/15 ca PASS.
 - Ngày kiểm tra: 29/11/2026.
+
+## Kết quả bản tích hợp Linux
+
+- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
+- 18/18 ca trong tests/cases/family04.json đạt trên từng dạng Clean, Strings, Flat và UPX.
+- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
+- Log stdout, stderr và mã thoát: evidence/clean/family04.json và các thư mục biến thể tương ứng.
+- Phiên bản compiler và commit build: evidence/build.json.

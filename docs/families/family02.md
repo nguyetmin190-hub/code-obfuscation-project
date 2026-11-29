@@ -50,27 +50,10 @@ gcc -O0 -g src/clean/family02.c -o bin/test/family02
 - `-g`: thêm thông tin gỡ lỗi.
 - `-o`: xác định đường dẫn file chương trình đầu ra.
 
-## Trạng thái kiểm thử
+## Kết quả bản tích hợp Linux
 
-- **Trạng thái:** Chưa xác nhận.
-- Chỉ đổi trạng thái thành `Passed` sau khi chạy các ca thử và đối chiếu được `Stdout`, `Stderr`, `Exit code` thực tế với `tests/family02.md`.
-
-## Build and Test Record — GitHub Codespaces
-
-### Test environment
-- Environment: GitHub Codespaces
-- Operating system: [actual output of `uname -s`]
-- Architecture: [actual output of `uname -m`]
-- Compiler: GCC
-- Compiler version: [actual output of `gcc --version`]
-- Target platform: [actual output of `gcc -dumpmachine`]
-- Build command: `gcc -O0 -g src/clean/family02.c -o bin/test/family02`
-
-### Test results
-- Test specification: `tests/family02.md`
-- Total test cases: 7
-- Passed: [actual number]
-- Failed: [actual number]
-- Test status: [actual result]
-
-
+- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
+- 14/14 ca trong tests/cases/family02.json đạt trên từng dạng Clean, Strings, Flat và UPX.
+- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
+- Log stdout, stderr và mã thoát: evidence/clean/family02.json và các thư mục biến thể tương ứng.
+- Phiên bản compiler và commit build: evidence/build.json.

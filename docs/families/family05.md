@@ -34,3 +34,11 @@ cho đến khi `n = 1`, đếm số bước đã thực hiện và in kết qu�
 
 - Đã tự biên dịch bằng `gcc -O0 -g -Wall -Wextra` — không có cảnh báo.
 - Đã tự chạy thử đủ 3 ca bắt buộc (và 6 ca phụ) trong `tests/family05.md`, kết quả khớp hoàn toàn với mong đợi (stdout, stderr, mã thoát).
+
+## Kết quả bản tích hợp Linux
+
+- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
+- 16/16 ca trong tests/cases/family05.json đạt trên từng dạng Clean, Strings, Flat và UPX.
+- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
+- Log stdout, stderr và mã thoát: evidence/clean/family05.json và các thư mục biến thể tương ứng.
+- Phiên bản compiler và commit build: evidence/build.json.

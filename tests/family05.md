@@ -92,3 +92,11 @@ Mọi ca phụ dưới đây đều có stdout giống Case 3:
 ---
 
 **Trạng thái:** Đã tự biên dịch (`gcc -O0 -g -Wall -Wextra`, không cảnh báo) và chạy thử tất cả các ca trên, kết quả khớp với mong đợi (stdout, stderr và mã thoát).
+
+## Kết quả bản tích hợp Linux
+
+- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
+- 16/16 ca trong tests/cases/family05.json đạt trên từng dạng Clean, Strings, Flat và UPX.
+- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
+- Log stdout, stderr và mã thoát: evidence/clean/family05.json và các thư mục biến thể tương ứng.
+- Phiên bản compiler và commit build: evidence/build.json.

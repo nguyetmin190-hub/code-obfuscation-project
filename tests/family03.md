@@ -86,3 +86,11 @@ Error: GCD of 0 and 0 is undefined.
 ```
 
 **Exit code:** `1`
+
+## Kết quả bản tích hợp Linux
+
+- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
+- 16/16 ca trong tests/cases/family03.json đạt trên từng dạng Clean, Strings, Flat và UPX.
+- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
+- Log stdout, stderr và mã thoát: evidence/clean/family03.json và các thư mục biến thể tương ứng.
+- Phiên bản compiler và commit build: evidence/build.json.

@@ -53,4 +53,12 @@ printf '17\n' | ./bin/test/family01
 - 1101/1101 giá trị đối chiếu với sàng Eratosthenes đạt: toàn bộ 0..1000 và 100 giá trị chọn bằng random.Random(42).sample(range(1001,100001),100).
 - 26/26 ca chạy với -fsanitize=undefined đạt.
 - Build -Wall -Wextra -Wpedantic không có cảnh báo.
-- Chưa chạy GCC/Linux trong Codespace. Runner chung sẽ kiểm tra binary sau build.
+- Phần trên ghi lần kiểm thử ban đầu trên macOS. Kết quả bản tích hợp Linux/GCC được ghi bên dưới.
+
+## Kết quả bản tích hợp Linux
+
+- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
+- 26/26 ca trong tests/cases/family01.json đạt trên từng dạng Clean, Strings, Flat và UPX.
+- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
+- Log stdout, stderr và mã thoát: evidence/clean/family01.json và các thư mục biến thể tương ứng.
+- Phiên bản compiler và commit build: evidence/build.json.

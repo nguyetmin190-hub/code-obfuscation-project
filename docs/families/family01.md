@@ -84,3 +84,11 @@ printf '17\n' | ./bin/test/family01
 Kết quả và môi trường kiểm thử thực tế ghi trong tests/family01.md.
 
 Không nộp binary chạy thử trong bộ ba tệp nguồn.
+
+## Kết quả bản tích hợp Linux
+
+- Hệ điều hành: Linux x86_64. Trình biên dịch: GCC.
+- 26/26 ca trong tests/cases/family01.json đạt trên từng dạng Clean, Strings, Flat và UPX.
+- Bộ JSON là đầu vào của runner. Các ca trong tài liệu Markdown ban đầu có thể chỉ là một tập con.
+- Log stdout, stderr và mã thoát: evidence/clean/family01.json và các thư mục biến thể tương ứng.
+- Phiên bản compiler và commit build: evidence/build.json.
