@@ -1,0 +1,204 @@
+{
+  "family": "family02",
+  "variant": "UPX",
+  "passed": 14,
+  "total": 14,
+  "cases": [
+    {
+      "id": "case01",
+      "pass": true,
+      "actual": {
+        "stdout": "count=4 sum=10 positive=2 negative=1 zero=1\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "count=4 sum=10 positive=2 negative=1 zero=1\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case02",
+      "pass": true,
+      "actual": {
+        "stdout": "count=1 sum=8 positive=1 negative=0 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "count=1 sum=8 positive=1 negative=0 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case03",
+      "pass": true,
+      "actual": {
+        "stdout": "count=3 sum=0 positive=0 negative=0 zero=3\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "count=3 sum=0 positive=0 negative=0 zero=3\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case04",
+      "pass": true,
+      "actual": {
+        "stdout": "count=2 sum=0 positive=1 negative=1 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "count=2 sum=0 positive=1 negative=1 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case05",
+      "pass": true,
+      "actual": {
+        "stdout": "count=100 sum=100000000 positive=100 negative=0 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "count=100 sum=100000000 positive=100 negative=0 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case06",
+      "pass": true,
+      "actual": {
+        "stdout": "count=100 sum=-100000000 positive=0 negative=100 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "count=100 sum=-100000000 positive=0 negative=100 zero=0\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case07",
+      "pass": true,
+      "actual": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case08",
+      "pass": true,
+      "actual": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case09",
+      "pass": true,
+      "actual": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case10",
+      "pass": true,
+      "actual": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case11",
+      "pass": true,
+      "actual": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case12",
+      "pass": true,
+      "actual": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "invalid\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case13",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case14",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "exit_code": 2
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Usage: /workspaces/obfuscation-integration/bin/upx/family02 <integer1> [integer2 ...]\n",
+        "exit_code": 2
+      }
+    }
+  ]
+}

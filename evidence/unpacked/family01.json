@@ -1,0 +1,377 @@
+{
+  "family": "family01",
+  "unpack_exit_code": 0,
+  "stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\n        File size         Ratio      Format      Name\n   --------------------   ------   -----------   -----------\n     20240 <-      9732   48.08%   linux/amd64   family01\n\nUnpacked 1 file.\n",
+  "stderr": "",
+  "clean_sha256": "766aefa673e3b04f060385b3618d5cc4c6f1ceab87cfbc5e238891eece6e0eb4",
+  "unpacked_sha256": "766aefa673e3b04f060385b3618d5cc4c6f1ceab87cfbc5e238891eece6e0eb4",
+  "byte_identical_to_clean": true,
+  "passed": 26,
+  "total": 26,
+  "cases": [
+    {
+      "id": "case01",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case02",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case03",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case04",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case05",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case06",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case07",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case08",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case09",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case10",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case11",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case12",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: Khong phai so nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case13",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case14",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case15",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case16",
+      "pass": true,
+      "actual": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "expected": {
+        "stdout": "Ket qua: So nguyen to\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case17",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case18",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case19",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case20",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case21",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case22",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case23",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case24",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case25",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    },
+    {
+      "id": "case26",
+      "pass": true,
+      "actual": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      },
+      "expected": {
+        "stdout": "",
+        "stderr": "Error: Can nhap mot so nguyen trong khoang 0 den 1000000000\n",
+        "exit_code": 1
+      }
+    }
+  ]
+}

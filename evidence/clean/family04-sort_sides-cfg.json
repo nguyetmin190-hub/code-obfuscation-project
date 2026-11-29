@@ -1,0 +1,188 @@
+{
+  "status": "OK",
+  "function": "sort_sides",
+  "functions": [
+    "sort_sides",
+    "classify_triangle",
+    "is_equal",
+    "_start",
+    "main"
+  ],
+  "blocks": [
+    {
+      "id": "0x1208",
+      "address": "0x1208",
+      "instructions": [
+        "endbr64",
+        "push rbp",
+        "mov rbp, rsp",
+        "mov qword ptr [rbp - 0x18], rdi",
+        "mov dword ptr [rbp - 0x10], 0",
+        "jmp 0x12e0"
+      ]
+    },
+    {
+      "id": "0x1220",
+      "address": "0x1220",
+      "instructions": [
+        "mov eax, dword ptr [rbp - 0x10]",
+        "add eax, 1",
+        "mov dword ptr [rbp - 0xc], eax",
+        "jmp 0x12d2"
+      ]
+    },
+    {
+      "id": "0x122e",
+      "address": "0x122e",
+      "instructions": [
+        "mov eax, dword ptr [rbp - 0x10]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm0, qword ptr [rax]",
+        "mov eax, dword ptr [rbp - 0xc]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm1, qword ptr [rax]",
+        "comisd xmm0, xmm1",
+        "jbe 0x12ce"
+      ]
+    },
+    {
+      "id": "0x1264",
+      "address": "0x1264",
+      "instructions": [
+        "mov eax, dword ptr [rbp - 0x10]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm0, qword ptr [rax]",
+        "movsd qword ptr [rbp - 8], xmm0",
+        "mov eax, dword ptr [rbp - 0xc]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rdx, rax",
+        "mov eax, dword ptr [rbp - 0x10]",
+        "cdqe",
+        "lea rcx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rcx",
+        "movsd xmm0, qword ptr [rdx]",
+        "movsd qword ptr [rax], xmm0",
+        "mov eax, dword ptr [rbp - 0xc]",
+        "cdqe",
+        "lea rdx, [rax*8]",
+        "mov rax, qword ptr [rbp - 0x18]",
+        "add rax, rdx",
+        "movsd xmm0, qword ptr [rbp - 8]",
+        "movsd qword ptr [rax], xmm0"
+      ]
+    },
+    {
+      "id": "0x12ce",
+      "address": "0x12ce",
+      "instructions": [
+        "add dword ptr [rbp - 0xc], 1"
+      ]
+    },
+    {
+      "id": "0x12d2",
+      "address": "0x12d2",
+      "instructions": [
+        "cmp dword ptr [rbp - 0xc], 2",
+        "jle 0x122e"
+      ]
+    },
+    {
+      "id": "0x12dc",
+      "address": "0x12dc",
+      "instructions": [
+        "add dword ptr [rbp - 0x10], 1"
+      ]
+    },
+    {
+      "id": "0x12e0",
+      "address": "0x12e0",
+      "instructions": [
+        "cmp dword ptr [rbp - 0x10], 1",
+        "jle 0x1220"
+      ]
+    },
+    {
+      "id": "0x12ea",
+      "address": "0x12ea",
+      "instructions": [
+        "nop",
+        "nop",
+        "pop rbp",
+        "ret"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "0x1208",
+      "to": "0x12e0",
+      "kind": "jump"
+    },
+    {
+      "from": "0x1220",
+      "to": "0x12d2",
+      "kind": "jump"
+    },
+    {
+      "from": "0x122e",
+      "to": "0x12ce",
+      "kind": "jump"
+    },
+    {
+      "from": "0x122e",
+      "to": "0x1264",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x1264",
+      "to": "0x12ce",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x12ce",
+      "to": "0x12d2",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x12d2",
+      "to": "0x122e",
+      "kind": "jump"
+    },
+    {
+      "from": "0x12d2",
+      "to": "0x12dc",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x12dc",
+      "to": "0x12e0",
+      "kind": "fallthrough"
+    },
+    {
+      "from": "0x12e0",
+      "to": "0x1220",
+      "kind": "jump"
+    },
+    {
+      "from": "0x12e0",
+      "to": "0x12ea",
+      "kind": "fallthrough"
+    }
+  ],
+  "unresolved_indirect_edges": 0,
+  "decoded_bytes": 230,
+  "function_bytes": 230,
+  "method": "Linear disassembly, direct branch targets and fall-through; calls not expanded."
+}

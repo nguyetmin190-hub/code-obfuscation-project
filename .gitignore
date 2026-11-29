@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+bin/test/
+*.dSYM/
+
+.tools/
+
+node_modules/
+evidence/ui-fixtures.json
+evidence/ui-test-page.html
+
+.DS_Store

@@ -1,8 +1,14 @@
+/*
+ * Mã nhóm mẫu: family04
+ * Người phụ trách: Nga
+ * Chức năng: Phân loại tam giác.
+ * Hồ sơ và quy ước nhập/xuất: docs/families/family04.md
+ */
 #include <stdio.h>
 #include <math.h>
 #define EPS 1e-6
 
-/* Ham 1: So sanh bang giua hai so thuc voi sai so EPS */
+/* Hàm 1: So sánh hai số thực với ngưỡng sai số EPS. */
 int is_equal(double x, double y) {
     double diff = x - y;
     if (diff < 0.0) {
@@ -14,7 +20,7 @@ int is_equal(double x, double y) {
     return 0;
 }
 
-/* Ham 2: Sap xep 3 canh tang dan (tao vong lap for cho phan tich CFG) */
+/* Hàm 2: Sắp xếp ba cạnh tăng dần bằng vòng lặp for để phân tích CFG. */
 void sort_sides(double sides[3]) {
     int i, j;
     for (i = 0; i < 2; i++) {
@@ -28,7 +34,7 @@ void sort_sides(double sides[3]) {
     }
 }
 
-/* Ham 3: Phan loai tam giac dua tren 3 canh (a, b, c) */
+/* Hàm 3: Phân loại tam giác theo độ dài ba cạnh a, b, c. */
 const char* classify_triangle(double a, double b, double c) {
     double sides[3] = {a, b, c};
     sort_sides(sides);
@@ -37,7 +43,7 @@ const char* classify_triangle(double a, double b, double c) {
         return "Khong phai tam giac";
     }
 
-    /* Chuan hoa: chia ca ba canh cho canh lon nhat. */
+    /* Chuẩn hóa bằng cách chia cả ba cạnh cho cạnh lớn nhất. */
     double x = sides[0] / sides[2];
     double y = sides[1] / sides[2];
 

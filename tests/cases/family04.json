@@ -1,0 +1,146 @@
+[
+  {
+    "stdin": "3 4 5\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac vuong\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case01"
+  },
+  {
+    "stdin": "1 2 3\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai tam giac\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case02"
+  },
+  {
+    "stdin": "5.5 5.5 5.5\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac deu\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case03"
+  },
+  {
+    "stdin": "5 5 6\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac can\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case04"
+  },
+  {
+    "stdin": "1 1 1.4142135623730951\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac vuong can\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case05"
+  },
+  {
+    "stdin": "4 5 6\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac thuong\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case06"
+  },
+  {
+    "stdin": "0 2 2\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai tam giac\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case07"
+  },
+  {
+    "stdin": "-1 2 2\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai tam giac\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case08"
+  },
+  {
+    "stdin": "0.0003 0.0004 0.0006\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac thuong\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case09"
+  },
+  {
+    "stdin": "300000000 400000000 500000000\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac vuong\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case10"
+  },
+  {
+    "stdin": "5 3 4\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac vuong\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case11"
+  },
+  {
+    "stdin": "1 1 1.9999995\n",
+    "argv": [],
+    "stdout": "Ket qua: Khong phai tam giac\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case12"
+  },
+  {
+    "stdin": "3e-200 4e-200 5e-200\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac vuong\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case13"
+  },
+  {
+    "stdin": "3e200 4e200 5e200\n",
+    "argv": [],
+    "stdout": "Ket qua: Tam giac vuong\n",
+    "stderr": "",
+    "exit_code": 0,
+    "id": "case14"
+  },
+  {
+    "stdin": "abc 4 5\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Du lieu dau vao khong hop le\n",
+    "exit_code": 1,
+    "id": "case15"
+  },
+  {
+    "stdin": "nan 3 4\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Canh phai la so huu han\n",
+    "exit_code": 1,
+    "id": "case16"
+  },
+  {
+    "stdin": "inf 3 4\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Canh phai la so huu han\n",
+    "exit_code": 1,
+    "id": "case17"
+  },
+  {
+    "stdin": "3 4\n",
+    "argv": [],
+    "stdout": "",
+    "stderr": "Error: Du lieu dau vao khong hop le\n",
+    "exit_code": 1,
+    "id": "case18"
+  }
+]

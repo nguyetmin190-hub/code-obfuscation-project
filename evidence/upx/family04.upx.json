@@ -1,0 +1,8 @@
+{
+  "pack_exit_code": 0,
+  "pack_stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\n        File size         Ratio      Format      Name\n   --------------------   ------   -----------   -----------\n     19784 ->      9860   49.84%   linux/amd64   family04.candidate\n\nPacked 1 file.\n",
+  "pack_stderr": "",
+  "test_exit_code": 0,
+  "test_stdout": "                       Ultimate Packer for eXecutables\n                          Copyright (C) 1996 - 2026\nUPX 5.3.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 26th 2026\n\ntesting /workspaces/obfuscation-integration/evidence/upx/family04.candidate [OK]\n\nTested 1 file.\n",
+  "test_stderr": ""
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "sample_id": "family01-clean",
+    "actual": "Clean",
+    "predicted": "Clean",
+    "max_immediate_compare_values": 4,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.0
+  },
+  {
+    "sample_id": "family03-clean",
+    "actual": "Clean",
+    "predicted": "Clean",
+    "max_immediate_compare_values": 3,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.0
+  },
+  {
+    "sample_id": "family04-clean",
+    "actual": "Clean",
+    "predicted": "Clean",
+    "max_immediate_compare_values": 2,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.08214285714285714
+  },
+  {
+    "sample_id": "family01-strings",
+    "actual": "Strings",
+    "predicted": "Strings",
+    "max_immediate_compare_values": 4,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.59
+  },
+  {
+    "sample_id": "family03-strings",
+    "actual": "Strings",
+    "predicted": "Strings",
+    "max_immediate_compare_values": 3,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.597877358490566
+  },
+  {
+    "sample_id": "family04-strings",
+    "actual": "Strings",
+    "predicted": "Strings",
+    "max_immediate_compare_values": 2,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.4623015873015873
+  },
+  {
+    "sample_id": "family01-flat",
+    "actual": "Flat",
+    "predicted": "Flat",
+    "max_immediate_compare_values": 10,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.0
+  },
+  {
+    "sample_id": "family03-flat",
+    "actual": "Flat",
+    "predicted": "Flat",
+    "max_immediate_compare_values": 6,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.0
+  },
+  {
+    "sample_id": "family04-flat",
+    "actual": "Flat",
+    "predicted": "Flat",
+    "max_immediate_compare_values": 10,
+    "indirect_jump_count": 2,
+    "rodata_high_byte_ratio": 0.08214285714285714
+  },
+  {
+    "sample_id": "family01-upx",
+    "actual": "UPX",
+    "predicted": "UPX",
+    "max_immediate_compare_values": null,
+    "indirect_jump_count": null,
+    "rodata_high_byte_ratio": null
+  },
+  {
+    "sample_id": "family03-upx",
+    "actual": "UPX",
+    "predicted": "UPX",
+    "max_immediate_compare_values": null,
+    "indirect_jump_count": null,
+    "rodata_high_byte_ratio": null
+  },
+  {
+    "sample_id": "family04-upx",
+    "actual": "UPX",
+    "predicted": "UPX",
+    "max_immediate_compare_values": null,
+    "indirect_jump_count": null,
+    "rodata_high_byte_ratio": null
+  }
+]

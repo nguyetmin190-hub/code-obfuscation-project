@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Bắt đầu chạy Obfuscation Lab</title
+  ><style>
+    body {
+      font:
+        17px/1.8 system-ui,
+        sans-serif;
+      color: #183e38;
+      background: #f5f7f4;
+      margin: 0;
+    }
+    main {
+      max-width: 870px;
+      margin: 45px auto;
+      padding: 35px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 23px;
+      margin-top: 40px;
+    }
+    section {
+      background: white;
+      border: 1px solid #dae5dc;
+      border-radius: 12px;
+      padding: 10px 26px 25px;
+      margin: 24px 0;
+    }
+    pre {
+      background: #12372f;
+      color: #d5f0df;
+      padding: 20px;
+      border-radius: 9px;
+      overflow: auto;
+      font: 14px/1.8 monospace;
+    }
+    code {
+      color: #1867a6;
+    }
+    pre code {
+      color: inherit;
+    }
+    li {
+      margin: 10px 0;
+    }
+    .tag {
+      color: #087e65;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+    .note {
+      border-left: 4px solid #dbac56;
+      padding: 15px;
+      background: #fff6e4;
+    }
+    strong {
+      color: #075e4e;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    td,
+    th {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e4ebe4;
+    }
+    a {
+      color: #087e65;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 20px;
+        margin: 10px auto;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      section {
+        padding: 10px 16px 20px;
+      }
+    }
+  </style>
+  <main>
+    <p class="tag">LTTT & MÃ HOÁ / ĐỒ ÁN 12</p>
+    <h1>Chạy được trước.<br />Hiểu từng phần sau.</h1>
+    <p>
+      Bộ code có đủ năm chương trình lành tính, các biến thể, detector và giao
+      diện. Làm theo thứ tự dưới đây trong
+      <strong>Terminal của máy Linux x86_64</strong>.
+    </p>
+    <p>
+      GitHub Codespaces là nơi mở máy Linux từ xa. Dùng Mac hoặc Windows để mở
+      Codespaces không làm thay đổi hệ điều hành của máy chạy code.
+    </p>
+    <section>
+      <h2>1. Mở đúng bộ code</h2>
+      <ul>
+        <li>
+          Nếu đã đưa nhánh tích hợp lên GitHub: mở repository, chọn
+          <strong>task/midterm-complete</strong>, rồi Code → Codespaces → tạo
+          máy từ nhánh đó.
+        </li>
+        <li>
+          Nếu nhận file ZIP: giải nén và đưa cả cấu trúc thư mục vào repository.
+          Mở Terminal ở thư mục có <code>README.md</code> và
+          <code>Makefile</code>.
+        </li>
+      </ul>
+      <p>Kiểm tra môi trường:</p>
+      <pre><code>uname -s
+uname -m
+gcc --version</code></pre>
+      <p>
+        Hai dòng đầu cần trả về <strong>Linux</strong> và
+        <strong>x86_64</strong>. Dòng cuối cần hiển thị GCC.
+      </p>
+    </section>
+    <section>
+      <h2>2. Cài Python và UPX</h2>
+      <p>Cài đúng các thư viện trong bộ khóa phiên bản:</p>
+      <pre><code>make setup</code></pre>
+      <p>Tải UPX chính thức và kiểm tra checksum:</p>
+      <pre><code>make upx</code></pre>
+      <p>
+        UPX được lưu trong <code>.tools/upx</code>. Không có UPX thì các mẫu
+        packing sẽ được ghi là chưa khả dụng.
+      </p>
+    </section>
+    <section>
+      <h2>3. Dựng và kiểm thử toàn bộ</h2>
+      <pre><code>make all</code></pre>
+      <ul>
+        <li>Sinh nguồn Strings và Flat từ năm nguồn Clean.</li>
+        <li>Biên dịch bằng <code>-O0 -g</code>.</li>
+        <li>Tạo UPX trên bản sao của Clean.</li>
+        <li>Chạy 90 ca cho mỗi dạng và ghi log.</li>
+        <li>Xuất manifest, dự đoán và bảng đánh giá.</li>
+        <li>Giải nén lại mẫu UPX và kiểm tra hành vi.</li>
+        <li>Chạy các bài kiểm tra tự động cho detector và API.</li>
+      </ul>
+      <p>
+        Nếu lệnh báo lỗi, <strong>dừng ở lỗi đầu tiên</strong>. Không dùng lại
+        output cũ để báo đã chạy thành công.
+      </p>
+    </section>
+    <section>
+      <h2>4. Mở giao diện</h2>
+      <pre><code>make web</code></pre>
+      <p>
+        Trong Codespaces: <strong>Ports → 5000 → Open in Browser</strong>. Để
+        quyền truy cập cổng là Private.
+      </p>
+      <ol>
+        <li>Chọn <strong>family04 / Clean</strong> rồi bấm Phân tích tệp.</li>
+        <li>Xem nhãn, lý do, entropy và phân bố byte.</li>
+        <li>
+          Trong CFG, chọn <strong>sort_sides</strong>, bấm Vẽ đồ thị và chọn một
+          khối.
+        </li>
+        <li>Đổi sang <strong>family04 / Flat</strong> để nhìn dispatcher.</li>
+        <li>Mở Đối chiếu trước – sau để so Clean với Strings.</li>
+        <li>Đọc <code>docs/RESULTS.md</code> và <code>evaluation/results/metrics.json</code> để lấy bảng điểm thật cho slide.</li>
+      </ol>
+      <p>
+        Tệp upload <strong>chỉ được đọc</strong>, không được chạy. CFG trên giao
+        diện chỉ áp dụng cho mẫu nhóm đã kiểm chứng.
+      </p>
+    </section>
+    <section>
+      <h2>5. Lấy output làm báo cáo</h2>
+      <table>
+        <tr>
+          <th>Cần lấy</th>
+          <th>Đường dẫn</th>
+        </tr>
+        <tr>
+          <td>Dự đoán từng mẫu</td>
+          <td><code>evaluation/results/all_predictions.csv</code></td>
+        </tr>
+        <tr>
+          <td>Accuracy, F1 và ma trận</td>
+          <td><code>evaluation/results/metrics.json</code></td>
+        </tr>
+        <tr>
+          <td>Đặc trưng từng mẫu</td>
+          <td><code>evaluation/results/features.csv</code></td>
+        </tr>
+        <tr>
+          <td>Ca thử thực tế</td>
+          <td><code>evidence/clean/</code> và các thư mục biến thể</td>
+        </tr>
+        <tr>
+          <td>Kiểm tra giải nén</td>
+          <td><code>evidence/unpacked/</code></td>
+        </tr>
+        <tr>
+          <td>Giới hạn và ca nhận sai</td>
+          <td><code>docs/RESULTS.md</code></td>
+        </tr>
+      </table>
+      <p class="note">
+        Bản đầu: development 12/12 đúng, test 6/8 đúng. Có 1 Clean nhầm Flat và
+        1 Strings trả UNKNOWN. Không ghi bộ phát hiện có độ chính xác 100%.
+      </p>
+    </section>
+    <section>
+      <h2>6. Mỗi người đọc phần nào?</h2>
+      <p>
+        Mở <code>docs/READ_CODE.md</code> và làm theo mục có tên mình. Thứ tự
+        trình bày:
+      </p>
+      <ul>
+        <li><strong>Bách:</strong> Clean, UPX và giải nén.</li>
+        <li><strong>Minh:</strong> che chuỗi và đặc trưng chuỗi.</li>
+        <li><strong>Thư:</strong> Flat, hợp ngữ và CFG.</li>
+        <li><strong>Nga:</strong> detector, luật và giao diện.</li>
+        <li><strong>Tường:</strong> runner, manifest và kết quả đánh giá.</li>
+      </ul>
+      <p>
+        Dùng AI để hỏi từng hàm với một input cụ thể. Mỗi người cần tự chạy phần
+        demo của mình và giải thích được đầu ra.
+      </p>
+    </section>
+  </main>
+</html>

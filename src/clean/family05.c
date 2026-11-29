@@ -1,37 +1,58 @@
 /*
- * family05.c - Chuong trinh Collatz (Day so 3n+1)
- * Tac gia: Tuong (family05)
- *
- * Mo ta:
- *   - Doc mot so nguyen duong n tu ban phim (stdin).
- *   - Lap theo quy tac Collatz cho den khi n = 1:
- *       n chan -> n = n / 2
- *       n le   -> n = 3*n + 1
- *   - Dem so buoc da thuc hien va in ket qua.
- *
- * Mien gia tri hop le cong bo:
- *   1 <= n <= 1,000,000,000 (10^9)
- *
- * An toan:
- *   - Kiem tra tran so (overflow) truoc khi tinh 3*n + 1.
- *   - Gioi han so vong lap toi da (MAX_STEPS) vi day Collatz
- *     CHUA duoc chung minh la luon hoi tu voi moi so nguyen duong
- *     (day la gia thuyet toan hoc chua co loi giai tong quat).
+ * Mã nhóm mẫu: family05
+ * Người phụ trách: Tường
+ * Chức năng: Tính số bước của dãy Collatz.
+ * Hồ sơ và quy ước nhập/xuất: docs/families/family05.md
  */
-
 #include <stdio.h>
+#include <stdlib.h>
+#include <errno.h>
+#include <ctype.h>
+#include <string.h>
 #include <limits.h>
 
-#define N_MAX_INPUT 1000000000L  /* gioi han dau vao cong bo: 10^9 */
-#define MAX_STEPS 100000          /* gioi han so buoc lap toi da */
+#define N_MAX_INPUT 1000000000L  /* giới hạn đầu vào công bố: 10^9 */
+#define MAX_STEPS 100000          /* giới hạn số bước lặp tối đa */
+#define BUF_SIZE 256              /* kích thước bộ đệm đọc một dòng */
 
 int main(void) {
+    char buf[BUF_SIZE];
+    char *end;
     long long n;
 
     printf("=== CHUONG TRINH COLLATZ (family05) ===\n");
     printf("Nhap mot so nguyen duong n (1 <= n <= %ld): ", N_MAX_INPUT);
 
-    if (scanf("%lld", &n) != 1) {
+    if (fgets(buf, sizeof(buf), stdin) == NULL) {
+        fprintf(stderr, "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n");
+        return 1;
+    }
+
+    /* Dòng bị cắt: bộ đệm đầy nhưng chưa gặp ký tự xuống dòng. */
+    if (strchr(buf, '\n') == NULL && strlen(buf) == sizeof(buf) - 1) {
+        fprintf(stderr, "LOI: Dong nhap qua dai.\n");
+        return 1;
+    }
+
+    errno = 0;
+    n = strtoll(buf, &end, 10);
+
+    if (end == buf) {
+        /* không đọc được chữ số nào */
+        fprintf(stderr, "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n");
+        return 1;
+    }
+
+    if (errno == ERANGE) {
+        fprintf(stderr, "LOI: So nhap vao nam ngoai pham vi so nguyen 64 bit.\n");
+        return 1;
+    }
+
+    /* bỏ qua khoảng trắng sau số; báo lỗi nếu còn ký tự khác */
+    while (*end != '\0' && isspace((unsigned char)*end)) {
+        end++;
+    }
+    if (*end != '\0') {
         fprintf(stderr, "LOI: Du lieu nhap khong hop le. Vui long nhap mot so nguyen.\n");
         return 1;
     }
@@ -59,10 +80,10 @@ int main(void) {
         }
 
         if (current % 2 == 0) {
-            /* nhanh chan */
+            /* nhánh chẵn */
             current = current / 2;
         } else {
-            /* nhanh le: kiem tra tran truoc khi tinh 3*n + 1 */
+            /* nhánh lẻ: kiểm tra tràn trước khi tính 3*n + 1 */
             if (current > (LLONG_MAX - 1) / 3) {
                 fprintf(stderr, "LOI: Phat hien nguy co tran so khi tinh 3*n+1 tai buoc %lld.\n", steps);
                 return 3;
